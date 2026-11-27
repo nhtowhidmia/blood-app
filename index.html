@@ -87,7 +87,7 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
     </div>
   </details>
 
-  <p class="note">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
+  <p class="note" id="fn">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
 </div>
 
 <script>
@@ -117,6 +117,36 @@ docs.push({n:"ডা. কামরুল ইসলাম",d:"মেডিসি�
 function fill(s,arr,ph){s.innerHTML=(ph?'<option value="">'+ph+'</option>':'')+arr.map(function(x){return'<option>'+x+'</option>'}).join("")}
 donors[0].l="2026-06-01";donors[2].l="2026-10-20";
 var cur=[];
+var FB={project:"life-plus-com",key:"AIzaSyCHAJN8r0v0fNl4KyRPypbKmetVHgl4ZxI"};
+var CLOUD=FB.project.indexOf("YOUR_")!==0&&FB.key.indexOf("YOUR_")!==0;
+var cd={donors:[],amb:[],doc:[]},cstate="";
+var BASE="https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents";
+function fv(f){var o={};for(var k in f){var v=f[k];o[k]=v.stringValue!==undefined?v.stringValue:v.booleanValue!==undefined?v.booleanValue:v.integerValue!==undefined?Number(v.integerValue):""}return o}
+function loadCol(col,key){
+  var body={structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:"approved"},op:"EQUAL",value:{booleanValue:true}}},limit:500}};
+  return fetch(BASE+":runQuery?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(a){
+    cd[key]=a.filter(function(x){return x.document}).map(function(x){return fv(x.document.fields)})
+  })
+}
+function sync(){
+  if(!CLOUD)return;
+  cstate="loading";render();
+  Promise.all([loadCol("donors","donors"),loadCol("ambulances","amb"),loadCol("doctors","doc")]).then(function(){cstate="ok"}).catch(function(){cstate="err"}).then(render)
+}
+function emptyMsg(){
+  if(CLOUD&&cstate==="loading")return "তথ্য আনা হচ্ছে...";
+  if(CLOUD&&cstate==="err")return "তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+  return "এই এলাকায় কাউকে পাওয়া যায়নি। অন্য এলাকার নাম লিখে দেখুন।"
+}
+function sv(x){return{stringValue:x}}
+function submitCloud(n,g,a,z,p,l){
+  var f={n:sv(n),g:sv(g),a:sv(a),z:sv(z),p:sv(p),l:sv(l),ok:{integerValue:"1"},approved:{booleanValue:false}};
+  fetch(BASE+"/donors?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})}).then(function(r){
+    if(!r.ok)throw 0;
+    $("rn").value=$("ra").value=$("rp").value=$("rl").value="";$("reg").open=false;
+    alert("ধন্যবাদ! যাচাইয়ের পর আপনার নাম তালিকায় আসবে।")
+  }).catch(function(){alert("পাঠানো যায়নি। ইন্টারনেট চালু আছে কিনা দেখুন।")})
+}
 function st(x){if(x.l){return(Date.now()-new Date(x.l).getTime())/864e5>=120}return x.ok}
 var tab="donor",grp=null;
 var $=function(i){return document.getElementById(i)};
@@ -137,14 +167,14 @@ function chips(){
 function render(){
   var q=$("q").value.trim(),dv=$("dv").value,dt=$("dt").value,h="",rows;
   function inZ(x){return dt?x.z===dt:dv?DIV[dv].indexOf(x.z)>-1:true}
-  var all=donors.concat(load());
+  var all=CLOUD?cd.donors:donors.concat(load());
   if(tab==="donor")rows=all.filter(function(x){return(!grp||x.g===grp)&&inZ(x)&&(!q||x.a.indexOf(q)>-1)});
-  else rows=(tab==="amb"?ambs:docs).filter(function(x){return inZ(x)&&(!q||x.a.indexOf(q)>-1)});
+  else rows=(tab==="amb"?(CLOUD?cd.amb:ambs):(CLOUD?cd.doc:docs)).filter(function(x){return inZ(x)&&(!q||x.a.indexOf(q)>-1)});
   rows.forEach(function(x,i){
     if(tab==="donor")h+='<div class="item"><div class="badge">'+esc(x.g)+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.a)+(x.z?', '+esc(x.z):'')+' · <span class="'+(st(x)?'ok':'')+'">'+(st(x)?'এখন দিতে পারবেন':'এখন পারবেন না')+'</span>'+(x.l?'<br>শেষ রক্তদান: '+esc(x.l):'')+'</small></div><button class="call rv" data-i="'+i+'">নম্বর দেখুন</button></div>';
     else h+='<div class="item"><div class="badge">'+(tab==="amb"?"🚑":"🩺")+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+'</small></div><a class="call" href="'+tel(x.p)+'">কল</a></div>'
   });
-  cur=rows;$("list").innerHTML=h||'<div class="empty">এই এলাকায় কাউকে পাওয়া যায়নি। অন্য এলাকার নাম লিখে দেখুন।</div>';
+  cur=rows;$("list").innerHTML=h||'<div class="empty">'+emptyMsg()+'</div>';
   $("reg").style.display=tab==="donor"?"":"none";
 }
 document.querySelectorAll(".tab").forEach(function(b){
@@ -165,11 +195,13 @@ $("rg").innerHTML=G.map(function(g){return"<option>"+g+"</option>"}).join("");
 $("rs").onclick=function(){
   var n=$("rn").value.trim(),a=$("ra").value.trim(),p=$("rp").value.trim();
   if(!n||!a||!p){alert("নাম, এলাকা ও ফোন নম্বর দিন।");return}
-  var l=load();l.push({n:n,g:$("rg").value,a:a,z:$("rd").value,p:p,ok:1,l:$("rl").value});store(l);
+  if(CLOUD){submitCloud(n,$("rg").value,a,$("rd").value,p,$("rl").value);return}var l=load();l.push({n:n,g:$("rg").value,a:a,z:$("rd").value,p:p,ok:1,l:$("rl").value});store(l);
   $("rn").value=$("ra").value=$("rp").value=$("rl").value="";
   $("reg").open=false;render();alert("আপনার নাম তালিকায় যোগ হয়েছে।")
 };
 chips();render();
+if(CLOUD)$("fn").textContent="তথ্য অনলাইনে সংরক্ষিত থাকে। নতুন নাম যাচাইয়ের পর তালিকায় আসে। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। জরুরি প্রয়োজনে সবসময় ৯৯৯ এ কল করুন।";
+sync();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
 </script>
 </body>
