@@ -54,13 +54,42 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
 78%{left:0;top:calc(100% - 21px);transform:rotate(270deg)}
 97%{left:0;top:5px;transform:rotate(270deg)}
 100%{left:0;top:5px;transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.amb{animation:none}}
+.ph{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;margin-right:14px;font-style:normal}
+.ph::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.22)}
+.ph svg{position:relative;width:16px;height:16px;fill:#fff;animation:phshake 1.8s ease-in-out infinite}
+.ph i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.9);border-radius:50%;opacity:0;animation:phring 1.8s ease-out infinite}
+.ph i:nth-of-type(2){animation-delay:.6s}
+.ph i:nth-of-type(3){animation-delay:1.2s}
+@keyframes phring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes phshake{0%,50%,100%{transform:rotate(0)}8%{transform:rotate(-14deg)}16%{transform:rotate(14deg)}24%{transform:rotate(-14deg)}32%{transform:rotate(14deg)}40%{transform:rotate(-7deg)}}
+.dev{font-size:10px;text-align:center;color:var(--mute);opacity:.8;margin:20px 0 4px}
+@media (prefers-reduced-motion:reduce){.amb,.ph svg,.ph i{animation:none}}
+#intro{position:fixed;inset:0;z-index:9999;background:#b3202a;display:grid;place-items:center;overflow:hidden;transition:opacity .4s ease}
+#intro.hide{opacity:0;pointer-events:none}
+.in-box{display:grid;justify-items:center;gap:12px;color:#fff;text-align:center;padding:0 20px}
+.in-ecg{width:230px;height:40px}
+.in-ecg path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1s ease-in-out .1s forwards}
+.in-t{font-size:32px;font-weight:700;letter-spacing:.5px;opacity:0;animation:up .5s ease .4s forwards}
+.in-row{display:flex;gap:22px;margin-top:8px}
+.in-b{position:relative;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.93);display:grid;place-items:center;font-size:14px;line-height:1;opacity:0;animation:pop .45s ease .7s forwards}
+.in-b:nth-child(2){animation-delay:.85s}
+.in-b:nth-child(3){animation-delay:1s}
+.in-b span{position:relative}
+.in-b i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.9);border-radius:50%;opacity:0;animation:rip 1.2s ease-out infinite}
+.in-b i:nth-of-type(2){animation-delay:.4s}
+.in-b i:nth-of-type(3){animation-delay:.8s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes rip{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){#intro *{animation:none!important}.in-t,.in-b{opacity:1}.in-ecg path{stroke-dashoffset:0}}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
+<div id="intro" role="presentation"><div class="in-box"><svg class="in-ecg" viewBox="0 0 230 40" aria-hidden="true"><path d="M0 20H70L80 20L88 5L98 35L108 12L114 20H230"/></svg><div class="in-t">Life Plus</div><div class="in-row"><div class="in-b"><i></i><i></i><i></i><span>🚑</span></div><div class="in-b"><i></i><i></i><i></i><span>🩺</span></div><div class="in-b"><i></i><i></i><i></i><span>🩸</span></div></div></div></div>
 <div class="wrap">
-    <a class="sos" href="tel:999"><svg class="amb" viewBox="0 0 32 20" aria-hidden="true"><rect x="9" y="1" width="6" height="3" rx="1" fill="#ffd54a"/><rect x="1" y="4" width="21" height="11" rx="2" fill="#fff"/><path d="M22 7h5l4 4v4H22z" fill="#fff"/><rect x="25" y="8.5" width="3.5" height="3" fill="#b3202a"/><path d="M11.5 6v7M8 9.5h7" stroke="#b3202a" stroke-width="2.2"/><circle cx="8" cy="16" r="3" fill="#241719" stroke="#fff" stroke-width="1"/><circle cx="26" cy="16" r="3" fill="#241719" stroke="#fff" stroke-width="1"/></svg><div><b>৯৯৯</b><br><span>জাতীয় জরুরি সেবা (বাংলাদেশ)</span></div><span class="go">কল করুন</span></a>
+    <a class="sos" href="tel:999" aria-label="৯৯৯ এ কল করুন"><svg class="amb" viewBox="0 0 32 20" aria-hidden="true"><rect x="9" y="1" width="6" height="3" rx="1" fill="#ffd54a"/><rect x="1" y="4" width="21" height="11" rx="2" fill="#fff"/><path d="M22 7h5l4 4v4H22z" fill="#fff"/><rect x="25" y="8.5" width="3.5" height="3" fill="#b3202a"/><path d="M11.5 6v7M8 9.5h7" stroke="#b3202a" stroke-width="2.2"/><circle cx="8" cy="16" r="3" fill="#241719" stroke="#fff" stroke-width="1"/><circle cx="26" cy="16" r="3" fill="#241719" stroke="#fff" stroke-width="1"/></svg><div><b>৯৯৯</b><br><span>জাতীয় জরুরি সেবা (বাংলাদেশ)</span></div><em class="ph" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></em></a>
 
   <p class="note" style="margin:8px 0 0">স্বাস্থ্য বাতায়ন ১৬২৬৩ · নারী ও শিশু নির্যাতন ১০৯</p>
   <div class="tabs" role="tablist">
@@ -70,8 +99,8 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><select id="dv" aria-label="বিভাগ"></select><select id="dt" aria-label="জেলা"></select></div>
-  <input id="q" type="search" placeholder="উপজেলা বা এলাকার নাম (ঐচ্ছিক)" aria-label="এলাকা খুঁজুন">
-  <div class="chips" id="chips"></div>
+  <select id="ut" aria-label="উপজেলা" style="margin-bottom:8px"></select>
+    <div class="chips" id="chips"></div>
   <div id="list"></div>
 
   <details id="reg">
@@ -79,7 +108,7 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
     <div class="f">
       <input id="rn" placeholder="নাম">
       <select id="rg" aria-label="রক্তের গ্রুপ"></select>
-      <select id="rdv" aria-label="বিভাগ"></select><select id="rd" aria-label="জেলা"></select><input id="ra" placeholder="উপজেলা বা এলাকা">
+      <select id="rdv" aria-label="বিভাগ"></select><select id="rd" aria-label="জেলা"></select><select id="ru" aria-label="উপজেলা"></select>
       <input id="rp" type="tel" placeholder="ফোন নম্বর">
       <small style="color:var(--mute)">সর্বশেষ রক্তদানের তারিখ (না দিয়ে থাকলে ফাঁকা রাখুন)</small>
       <input id="rl" type="date" aria-label="সর্বশেষ রক্তদানের তারিখ">
@@ -88,6 +117,7 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
   </details>
 
   <p class="note" id="fn">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
+  <p class="dev">Developed by : Towhid M.</p>
 </div>
 
 <script>
@@ -110,6 +140,7 @@ var docs=[
  {n:"ডা. শারমিন নাহার",d:"শিশু বিশেষজ্ঞ",a:"উত্তরা",p:"01700-000023"}
 ];
 var DIV={"ঢাকা":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মানিকগঞ্জ","মুন্সীগঞ্জ","কিশোরগঞ্জ","টাঙ্গাইল","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],"চট্টগ্রাম":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ফেনী","নোয়াখালী","লক্ষ্মীপুর","চাঁদপুর","ব্রাহ্মণবাড়িয়া","খাগড়াছড়ি","রাঙামাটি","বান্দরবান"],"রাজশাহী":["রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নওগাঁ","নাটোর","চাঁপাইনবাবগঞ্জ","জয়পুরহাট"],"খুলনা":["খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর","মাগুরা","নড়াইল","ঝিনাইদহ"],"বরিশাল":["বরিশাল","ভোলা","পটুয়াখালী","পিরোজপুর","বরগুনা","ঝালকাঠি"],"সিলেট":["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],"রংপুর":["রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","লালমনিরহাট","পঞ্চগড়","ঠাকুরগাঁও"],"ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোণা"]};
+var UPA={"ঢাকা":["ঢাকা মহানগর","ধামরাই","দোহার","কেরানীগঞ্জ","নবাবগঞ্জ","সাভার"],"গাজীপুর":["গাজীপুর সদর","কালিয়াকৈর","কালীগঞ্জ","কাপাসিয়া","শ্রীপুর"],"নারায়ণগঞ্জ":["নারায়ণগঞ্জ সদর","আড়াইহাজার","বন্দর","রূপগঞ্জ","সোনারগাঁ"],"নরসিংদী":["নরসিংদী সদর","বেলাবো","মনোহরদী","পলাশ","রায়পুরা","শিবপুর"],"মানিকগঞ্জ":["মানিকগঞ্জ সদর","ঘিওর","দৌলতপুর","হরিরামপুর","সিঙ্গাইর","শিবালয়","সাটুরিয়া"],"মুন্সীগঞ্জ":["মুন্সীগঞ্জ সদর","গজারিয়া","লৌহজং","শ্রীনগর","সিরাজদিখান","টঙ্গীবাড়ী"],"কিশোরগঞ্জ":["কিশোরগঞ্জ সদর","অষ্টগ্রাম","বাজিতপুর","ভৈরব","হোসেনপুর","ইটনা","করিমগঞ্জ","কটিয়াদী","কুলিয়ারচর","মিঠামইন","নিকলী","পাকুন্দিয়া","তাড়াইল"],"টাঙ্গাইল":["টাঙ্গাইল সদর","বাসাইল","ভুয়াপুর","দেলদুয়ার","ধনবাড়ী","ঘাটাইল","গোপালপুর","কালিহাতী","মধুপুর","মির্জাপুর","নাগরপুর","সখীপুর"],"ফরিদপুর":["ফরিদপুর সদর","আলফাডাঙ্গা","ভাঙ্গা","বোয়ালমারী","চরভদ্রাসন","মধুখালী","নগরকান্দা","সদরপুর","সালথা"],"গোপালগঞ্জ":["গোপালগঞ্জ সদর","কাশিয়ানী","কোটালীপাড়া","মুকসুদপুর","টুঙ্গিপাড়া"],"মাদারীপুর":["মাদারীপুর সদর","কালকিনি","রাজৈর","শিবচর","ডাসার"],"রাজবাড়ী":["রাজবাড়ী সদর","বালিয়াকান্দি","গোয়ালন্দ","কালুখালী","পাংশা"],"শরীয়তপুর":["শরীয়তপুর সদর","ভেদরগঞ্জ","ডামুড্যা","গোসাইরহাট","নড়িয়া","জাজিরা","সখিপুর"],"চট্টগ্রাম":["চট্টগ্রাম মহানগর","আনোয়ারা","বাঁশখালী","বোয়ালখালী","চন্দনাইশ","ফটিকছড়ি","হাটহাজারী","কর্ণফুলী","লোহাগাড়া","মীরসরাই","পটিয়া","রাঙ্গুনিয়া","রাউজান","সন্দ্বীপ","সাতকানিয়া","সীতাকুণ্ড"],"কক্সবাজার":["কক্সবাজার সদর","চকরিয়া","কুতুবদিয়া","মহেশখালী","পেকুয়া","রামু","টেকনাফ","উখিয়া","ঈদগাঁও"],"কুমিল্লা":["কুমিল্লা আদর্শ সদর","কুমিল্লা সদর দক্ষিণ","বরুড়া","ব্রাহ্মণপাড়া","বুড়িচং","চান্দিনা","চৌদ্দগ্রাম","দাউদকান্দি","দেবিদ্বার","হোমনা","লাকসাম","লালমাই","মনোহরগঞ্জ","মেঘনা","মুরাদনগর","নাঙ্গলকোট","তিতাস"],"ফেনী":["ফেনী সদর","ছাগলনাইয়া","দাগনভূঞা","ফুলগাজী","পরশুরাম","সোনাগাজী"],"নোয়াখালী":["নোয়াখালী সদর","বেগমগঞ্জ","চাটখিল","কোম্পানীগঞ্জ","হাতিয়া","কবিরহাট","সেনবাগ","সোনাইমুড়ী","সুবর্ণচর"],"লক্ষ্মীপুর":["লক্ষ্মীপুর সদর","কমলনগর","রায়পুর","রামগঞ্জ","রামগতি"],"চাঁদপুর":["চাঁদপুর সদর","ফরিদগঞ্জ","হাইমচর","হাজীগঞ্জ","কচুয়া","মতলব দক্ষিণ","মতলব উত্তর","শাহরাস্তি"],"ব্রাহ্মণবাড়িয়া":["ব্রাহ্মণবাড়িয়া সদর","আখাউড়া","আশুগঞ্জ","বাঞ্ছারামপুর","বিজয়নগর","কসবা","নবীনগর","নাসিরনগর","সরাইল"],"খাগড়াছড়ি":["খাগড়াছড়ি সদর","দীঘিনালা","গুইমারা","লক্ষ্মীছড়ি","মহালছড়ি","মানিকছড়ি","মাটিরাঙ্গা","পানছড়ি","রামগড়"],"রাঙামাটি":["রাঙামাটি সদর","বাঘাইছড়ি","বরকল","বিলাইছড়ি","জুরাছড়ি","কাপ্তাই","কাউখালী","লংগদু","নানিয়ারচর","রাজস্থলী"],"বান্দরবান":["বান্দরবান সদর","আলীকদম","লামা","নাইক্ষ্যংছড়ি","রোয়াংছড়ি","রুমা","থানচি"],"রাজশাহী":["রাজশাহী মহানগর","বাঘা","বাগমারা","চারঘাট","দুর্গাপুর","গোদাগাড়ী","মোহনপুর","পবা","পুঠিয়া","তানোর"],"বগুড়া":["বগুড়া সদর","আদমদীঘি","ধুনট","দুপচাঁচিয়া","গাবতলী","কাহালু","নন্দীগ্রাম","শাজাহানপুর","শেরপুর","শিবগঞ্জ","সোনাতলা"],"পাবনা":["পাবনা সদর","আটঘরিয়া","বেড়া","ভাঙ্গুড়া","চাটমোহর","ফরিদপুর","ঈশ্বরদী","সাঁথিয়া","সুজানগর"],"সিরাজগঞ্জ":["সিরাজগঞ্জ সদর","বেলকুচি","চৌহালী","কামারখন্দ","কাজীপুর","রায়গঞ্জ","শাহজাদপুর","তাড়াশ","উল্লাপাড়া"],"নওগাঁ":["নওগাঁ সদর","আত্রাই","বদলগাছী","ধামইরহাট","মান্দা","মহাদেবপুর","নিয়ামতপুর","পত্নীতলা","পোরশা","রানীনগর","সাপাহার"],"নাটোর":["নাটোর সদর","বাগাতিপাড়া","বড়াইগ্রাম","গুরুদাসপুর","লালপুর","সিংড়া","নলডাঙ্গা"],"চাঁপাইনবাবগঞ্জ":["চাঁপাইনবাবগঞ্জ সদর","ভোলাহাট","গোমস্তাপুর","নাচোল","শিবগঞ্জ"],"জয়পুরহাট":["জয়পুরহাট সদর","আক্কেলপুর","কালাই","ক্ষেতলাল","পাঁচবিবি"],"খুলনা":["খুলনা মহানগর","বটিয়াঘাটা","দাকোপ","দিঘলিয়া","ডুমুরিয়া","কয়রা","পাইকগাছা","ফুলতলা","রূপসা","তেরখাদা"],"যশোর":["যশোর সদর","অভয়নগর","বাঘারপাড়া","চৌগাছা","ঝিকরগাছা","কেশবপুর","মণিরামপুর","শার্শা"],"সাতক্ষীরা":["সাতক্ষীরা সদর","আশাশুনি","দেবহাটা","কলারোয়া","কালিগঞ্জ","শ্যামনগর","তালা"],"বাগেরহাট":["বাগেরহাট সদর","চিতলমারী","ফকিরহাট","কচুয়া","মোল্লাহাট","মোংলা","মোরেলগঞ্জ","রামপাল","শরণখোলা"],"কুষ্টিয়া":["কুষ্টিয়া সদর","ভেড়ামারা","দৌলতপুর","খোকসা","কুমারখালী","মিরপুর"],"চুয়াডাঙ্গা":["চুয়াডাঙ্গা সদর","আলমডাঙ্গা","দামুড়হুদা","জীবননগর"],"মেহেরপুর":["মেহেরপুর সদর","গাংনী","মুজিবনগর"],"মাগুরা":["মাগুরা সদর","মহম্মদপুর","শালিখা","শ্রীপুর"],"নড়াইল":["নড়াইল সদর","কালিয়া","লোহাগড়া","নড়াগাতী"],"ঝিনাইদহ":["ঝিনাইদহ সদর","হরিণাকুণ্ডু","কালীগঞ্জ","কোটচাঁদপুর","মহেশপুর","শৈলকুপা"],"বরিশাল":["বরিশাল মহানগর","আগৈলঝাড়া","বাবুগঞ্জ","বাকেরগঞ্জ","বানারীপাড়া","গৌরনদী","হিজলা","মেহেন্দিগঞ্জ","মুলাদী","উজিরপুর"],"ভোলা":["ভোলা সদর","বোরহানউদ্দিন","চরফ্যাশন","দৌলতখান","লালমোহন","মনপুরা","তজুমদ্দিন"],"পটুয়াখালী":["পটুয়াখালী সদর","বাউফল","দশমিনা","দুমকি","গলাচিপা","কলাপাড়া","মির্জাগঞ্জ","রাঙ্গাবালী"],"পিরোজপুর":["পিরোজপুর সদর","ভান্ডারিয়া","কাউখালী","মঠবাড়িয়া","নাজিরপুর","নেছারাবাদ","জিয়ানগর"],"বরগুনা":["বরগুনা সদর","আমতলী","বামনা","বেতাগী","পাথরঘাটা","তালতলী"],"ঝালকাঠি":["ঝালকাঠি সদর","কাঁঠালিয়া","নলছিটি","রাজাপুর"],"সিলেট":["সিলেট মহানগর","বালাগঞ্জ","বিয়ানীবাজার","বিশ্বনাথ","কোম্পানীগঞ্জ","দক্ষিণ সুরমা","ফেঞ্চুগঞ্জ","গোলাপগঞ্জ","গোয়াইনঘাট","জৈন্তাপুর","কানাইঘাট","ওসমানীনগর","জকিগঞ্জ"],"মৌলভীবাজার":["মৌলভীবাজার সদর","বড়লেখা","জুড়ী","কমলগঞ্জ","কুলাউড়া","রাজনগর","শ্রীমঙ্গল"],"হবিগঞ্জ":["হবিগঞ্জ সদর","আজমিরীগঞ্জ","বাহুবল","বানিয়াচং","চুনারুঘাট","লাখাই","মাধবপুর","নবীগঞ্জ","শায়েস্তাগঞ্জ"],"সুনামগঞ্জ":["সুনামগঞ্জ সদর","বিশ্বম্ভরপুর","ছাতক","দক্ষিণ সুনামগঞ্জ","ধর্মপাশা","দোয়ারাবাজার","জগন্নাথপুর","জামালগঞ্জ","মধ্যনগর","শাল্লা","তাহিরপুর"],"রংপুর":["রংপুর মহানগর","বদরগঞ্জ","গঙ্গাচড়া","কাউনিয়া","মিঠাপুকুর","পীরগাছা","পীরগঞ্জ","তারাগঞ্জ"],"দিনাজপুর":["দিনাজপুর সদর","বীরগঞ্জ","বিরামপুর","বিরল","বোচাগঞ্জ","চিরিরবন্দর","ফুলবাড়ী","ঘোড়াঘাট","হাকিমপুর","কাহারোল","খানসামা","নবাবগঞ্জ","পার্বতীপুর"],"কুড়িগ্রাম":["কুড়িগ্রাম সদর","ভুরুঙ্গামারী","চিলমারী","ফুলবাড়ী","নাগেশ্বরী","রাজারহাট","রাজিবপুর","রৌমারী","উলিপুর"],"গাইবান্ধা":["গাইবান্ধা সদর","ফুলছড়ি","গোবিন্দগঞ্জ","পলাশবাড়ী","সাদুল্লাপুর","সাঘাটা","সুন্দরগঞ্জ"],"নীলফামারী":["নীলফামারী সদর","ডিমলা","ডোমার","জলঢাকা","কিশোরগঞ্জ","সৈয়দপুর"],"লালমনিরহাট":["লালমনিরহাট সদর","আদিতমারী","হাতীবান্ধা","কালীগঞ্জ","পাটগ্রাম"],"পঞ্চগড়":["পঞ্চগড় সদর","আটোয়ারী","বোদা","দেবীগঞ্জ","তেঁতুলিয়া"],"ঠাকুরগাঁও":["ঠাকুরগাঁও সদর","বালিয়াডাঙ্গী","হরিপুর","পীরগঞ্জ","রাণীশংকৈল"],"ময়মনসিংহ":["ময়মনসিংহ মহানগর","ভালুকা","ধোবাউড়া","ফুলবাড়িয়া","গফরগাঁও","গৌরীপুর","হালুয়াঘাট","ঈশ্বরগঞ্জ","মুক্তাগাছা","নান্দাইল","ফুলপুর","ত্রিশাল","তারাকান্দা"],"জামালপুর":["জামালপুর সদর","বকশীগঞ্জ","দেওয়ানগঞ্জ","ইসলামপুর","মাদারগঞ্জ","মেলান্দহ","সরিষাবাড়ী"],"শেরপুর":["শেরপুর সদর","ঝিনাইগাতী","নকলা","নালিতাবাড়ী","শ্রীবরদী"],"নেত্রকোণা":["নেত্রকোণা সদর","আটপাড়া","বারহাট্টা","দুর্গাপুর","খালিয়াজুরী","কলমাকান্দা","কেন্দুয়া","মদন","মোহনগঞ্জ","পূর্বধলা"]};
 donors.forEach(function(x){x.z="ঢাকা"});ambs.forEach(function(x){x.z="ঢাকা"});docs.forEach(function(x){x.z="ঢাকা"});
 donors.push({n:"আরিফ চৌধুরী",g:"A+",a:"পাহাড়তলী",z:"চট্টগ্রাম",p:"01700-000006",ok:1},{n:"মীম সুলতানা",g:"B+",a:"জিন্দাবাজার",z:"সিলেট",p:"01700-000007",ok:1},{n:"শাকিল মিয়া",g:"O+",a:"সদর",z:"রাজশাহী",p:"01700-000008",ok:1});
 ambs.push({n:"সমুদ্র সেবা অ্যাম্বুলেন্স",d:"২৪ ঘণ্টা",a:"সদর",z:"কক্সবাজার",p:"01700-000014"});
@@ -117,6 +148,12 @@ docs.push({n:"ডা. কামরুল ইসলাম",d:"মেডিসি�
 function fill(s,arr,ph){s.innerHTML=(ph?'<option value="">'+ph+'</option>':'')+arr.map(function(x){return'<option>'+x+'</option>'}).join("")}
 donors[0].l="2026-06-01";donors[2].l="2026-10-20";
 var cur=[];
+var NOTES={
+donor:"রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। নতুন নাম যাচাইয়ের পর তালিকায় আসে। সত্যিকারের জরুরি প্রয়োজন ছাড়া দাতাকে বিরক্ত করবেন না।",
+amb:"অ্যাম্বুলেন্স খুঁজতে জেলা ও এলাকা বেছে নিন। কল করার আগে রোগীর অবস্থা, কোথা থেকে কোথায় যাবেন ও আনুমানিক ভাড়া জেনে নিন। সবচেয়ে জরুরি অবস্থায় আগে ৯৯৯ এ কল করুন।",
+doc:"ডাক্তার খুঁজতে জেলা ও এলাকা বেছে নিন। কল করার আগে চেম্বারের সময় ও ভিজিট জেনে নিন। গুরুতর অসুস্থতায় দেরি না করে নিকটস্থ হাসপাতালে যান বা ৯৯৯ এ কল করুন। ফোনে স্বাস্থ্য পরামর্শ: ১৬২৬৩।"
+};
+var EMPTY={donor:"এই এলাকায় কোনো রক্তদাতা পাওয়া যায়নি। অন্য এলাকার নাম লিখে দেখুন।",amb:"এই এলাকায় কোনো অ্যাম্বুলেন্সের তথ্য নেই। অন্য এলাকা বা জেলা বেছে দেখুন।",doc:"এই এলাকায় কোনো ডাক্তারের তথ্য নেই। অন্য এলাকা বা জেলা বেছে দেখুন।"};
 var FB={project:"life-plus-com",key:"AIzaSyCHAJN8r0v0fNl4KyRPypbKmetVHgl4ZxI"};
 var CLOUD=FB.project.indexOf("YOUR_")!==0&&FB.key.indexOf("YOUR_")!==0;
 var cd={donors:[],amb:[],doc:[]},cstate="";
@@ -136,14 +173,14 @@ function sync(){
 function emptyMsg(){
   if(CLOUD&&cstate==="loading")return "তথ্য আনা হচ্ছে...";
   if(CLOUD&&cstate==="err")return "তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
-  return "এই এলাকায় কাউকে পাওয়া যায়নি। অন্য এলাকার নাম লিখে দেখুন।"
+  return EMPTY[tab]
 }
 function sv(x){return{stringValue:x}}
 function submitCloud(n,g,a,z,p,l){
   var f={n:sv(n),g:sv(g),a:sv(a),z:sv(z),p:sv(p),l:sv(l),ok:{integerValue:"1"},approved:{booleanValue:false}};
   fetch(BASE+"/donors?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})}).then(function(r){
     if(!r.ok)throw 0;
-    $("rn").value=$("ra").value=$("rp").value=$("rl").value="";$("reg").open=false;
+    $("rn").value=$("rp").value=$("rl").value="";$("ru").selectedIndex=0;$("reg").open=false;
     alert("ধন্যবাদ! যাচাইয়ের পর আপনার নাম তালিকায় আসবে।")
   }).catch(function(){alert("পাঠানো যায়নি। ইন্টারনেট চালু আছে কিনা দেখুন।")})
 }
@@ -165,14 +202,16 @@ function chips(){
   })
 }
 function render(){
-  var q=$("q").value.trim(),dv=$("dv").value,dt=$("dt").value,h="",rows;
-  function inZ(x){return dt?x.z===dt:dv?DIV[dv].indexOf(x.z)>-1:true}
+  if(CLOUD)$("fn").textContent=NOTES[tab];
+  var q="",dv=$("dv").value,dt=$("dt").value,h="",rows;
+  var ut=$("ut").value;
+  function inZ(x){var z=dt?x.z===dt:dv?DIV[dv].indexOf(x.z)>-1:true;return z&&(!ut||String(x.a||"").indexOf(ut)>-1)}
   var all=CLOUD?cd.donors:donors.concat(load());
-  if(tab==="donor")rows=all.filter(function(x){return(!grp||x.g===grp)&&inZ(x)&&(!q||x.a.indexOf(q)>-1)});
-  else rows=(tab==="amb"?(CLOUD?cd.amb:ambs):(CLOUD?cd.doc:docs)).filter(function(x){return inZ(x)&&(!q||x.a.indexOf(q)>-1)});
+  if(tab==="donor")rows=all.filter(function(x){return(!grp||x.g===grp)&&inZ(x)&&(!q||String(x.a||"").indexOf(q)>-1)});
+  else rows=(tab==="amb"?(CLOUD?cd.amb:ambs):(CLOUD?cd.doc:docs)).filter(function(x){return inZ(x)&&(!q||String(x.a||"").indexOf(q)>-1)});
   rows.forEach(function(x,i){
     if(tab==="donor")h+='<div class="item"><div class="badge">'+esc(x.g)+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.a)+(x.z?', '+esc(x.z):'')+' · <span class="'+(st(x)?'ok':'')+'">'+(st(x)?'এখন দিতে পারবেন':'এখন পারবেন না')+'</span>'+(x.l?'<br>শেষ রক্তদান: '+esc(x.l):'')+'</small></div><button class="call rv" data-i="'+i+'">নম্বর দেখুন</button></div>';
-    else h+='<div class="item"><div class="badge">'+(tab==="amb"?"🚑":"🩺")+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+'</small></div><a class="call" href="'+tel(x.p)+'">কল</a></div>'
+    else h+='<div class="item"><div class="badge">'+(tab==="amb"?"🚑":"🩺")+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+(x.e?'<br>'+esc(x.e):'')+'</small></div><a class="call" href="'+tel(x.p)+'">কল</a></div>'
   });
   cur=rows;$("list").innerHTML=h||'<div class="empty">'+emptyMsg()+'</div>';
   $("reg").style.display=tab==="donor"?"":"none";
@@ -184,25 +223,27 @@ document.querySelectorAll(".tab").forEach(function(b){
     chips();render()
   }
 });
-$("q").oninput=render;
-fill($("dv"),Object.keys(DIV),"সব বিভাগ");fill($("dt"),[],"সব জেলা");
-fill($("rdv"),Object.keys(DIV));fill($("rd"),DIV[$("rdv").value]);
-$("dv").onchange=function(){fill($("dt"),DIV[$("dv").value]||[],"সব জেলা");render()};
-$("dt").onchange=render;
+fill($("dv"),Object.keys(DIV),"সব বিভাগ");fill($("dt"),[],"সব জেলা");fill($("ut"),[],"সব উপজেলা");
+fill($("rdv"),Object.keys(DIV));fill($("rd"),DIV[$("rdv").value]);fill($("ru"),UPA[$("rd").value]||[],"উপজেলা বেছে নিন");
+$("dv").onchange=function(){fill($("dt"),DIV[$("dv").value]||[],"সব জেলা");fill($("ut"),[],"সব উপজেলা");render()};
+$("dt").onchange=function(){fill($("ut"),UPA[$("dt").value]||[],"সব উপজেলা");render()};
+$("ut").onchange=render;
 $("list").onclick=function(e){var b=e.target.closest(".rv");if(!b)return;var x=cur[b.dataset.i];if(!x)return;if(!confirm("রক্তের জরুরি প্রয়োজনে কল করছেন তো? দাতাকে অযথা বিরক্ত করবেন না।"))return;b.outerHTML='<a class="call" href="'+tel(x.p)+'">'+esc(x.p)+'</a>'};
-$("rdv").onchange=function(){fill($("rd"),DIV[$("rdv").value])};
+$("rdv").onchange=function(){fill($("rd"),DIV[$("rdv").value]);fill($("ru"),UPA[$("rd").value]||[],"উপজেলা বেছে নিন")};
+$("rd").onchange=function(){fill($("ru"),UPA[$("rd").value]||[],"উপজেলা বেছে নিন")};
 $("rg").innerHTML=G.map(function(g){return"<option>"+g+"</option>"}).join("");
 $("rs").onclick=function(){
-  var n=$("rn").value.trim(),a=$("ra").value.trim(),p=$("rp").value.trim();
-  if(!n||!a||!p){alert("নাম, এলাকা ও ফোন নম্বর দিন।");return}
+  var n=$("rn").value.trim(),u=$("ru").value,p=$("rp").value.trim();
+  if(!n||!u||!p){alert("নাম, উপজেলা ও ফোন নম্বর দিন।");return}
+  var a=u;
   if(CLOUD){submitCloud(n,$("rg").value,a,$("rd").value,p,$("rl").value);return}var l=load();l.push({n:n,g:$("rg").value,a:a,z:$("rd").value,p:p,ok:1,l:$("rl").value});store(l);
-  $("rn").value=$("ra").value=$("rp").value=$("rl").value="";
+  $("rn").value=$("rp").value=$("rl").value="";
   $("reg").open=false;render();alert("আপনার নাম তালিকায় যোগ হয়েছে।")
 };
 chips();render();
-if(CLOUD)$("fn").textContent="তথ্য অনলাইনে সংরক্ষিত থাকে। নতুন নাম যাচাইয়ের পর তালিকায় আসে। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। জরুরি প্রয়োজনে সবসময় ৯৯৯ এ কল করুন।";
 sync();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+(function(){var el=document.getElementById("intro");if(!el)return;function go(){el.classList.add("hide");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},600)}var t=setTimeout(go,1900);el.onclick=function(){clearTimeout(t);go()}})();
 </script>
 </body>
 </html>
