@@ -49,6 +49,17 @@ jobs:
               fg.save(p + 'ic_launcher_foreground.png')
           open(R + 'values/ic_launcher_background.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><resources><color name="ic_launcher_background">' + hexbg + '</color></resources>')
           EOF
+      - name: Set splash screen
+        run: |
+          python3 - <<'EOF'
+          import glob, os
+          R = 'android/app/src/main/res/'
+          for f in glob.glob(R + 'drawable*/splash.png'):
+              os.remove(f)
+          os.makedirs(R + 'drawable', exist_ok=True)
+          x = '<?xml version="1.0" encoding="utf-8"?><shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#b3202a"/></shape>'
+          open(R + 'drawable/splash.xml', 'w').write(x)
+          EOF
       - name: Build APK
         run: |
           cd android
