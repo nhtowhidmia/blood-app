@@ -88,7 +88,31 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 @keyframes rip{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){#intro *{animation:none!important}.in-lg,.in-t span,.in-b{opacity:1}.in-ecg path{stroke-dashoffset:0}}
+[hidden]{display:none!important}
+.joinbox{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.join{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jt{font-weight:700;min-height:1.5em}
+.plus{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--red);color:var(--redink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(179,32,42,.35);transition:transform .15s ease}
+.plus:active{transform:scale(.92)}
+.plus svg{width:13px;height:13px;transition:transform .25s ease}
+.plus[aria-expanded=true] svg{transform:rotate(45deg)}
+.vb{flex:none;display:grid;place-items:center;width:28px;height:28px;cursor:pointer}
+.joinbox .f{margin-top:12px}
+body{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.foot{margin-top:auto;text-align:center;padding:14px 8px 10px;font-size:10px;line-height:1.4}
+.foot a{display:block;color:#1d6fdc;font-size:10px;text-decoration:none;line-height:1.4}
+.foot .by{color:var(--mute);display:flex;align-items:center;justify-content:center;gap:3px}
+.wrap{flex:1 0 auto;width:100%}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.mbox{position:relative;width:100%;max-width:520px;max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:14px;padding:18px 18px 22px}
+.mbox h2{margin:0 28px 4px 0;font-size:18px}
+.mbox h3{margin:14px 0 4px;font-size:14px}
+.mbox p,.mbox li{font-size:13px;color:var(--mute);margin:4px 0}
+.mbox ul{margin:4px 0;padding-left:18px}
+.mx{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+option{background:var(--card);color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-offset:0;border-color:#c9bfbd}
 </style>
 </head>
 <body>
@@ -108,9 +132,9 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
     <div class="chips" id="chips"></div>
   <div id="list"></div>
 
-  <details id="reg">
-    <summary>রক্তদাতা হিসেবে নাম লেখান</summary>
-    <div class="f">
+  <div id="reg" class="joinbox">
+    <div class="join"><span class="jt" aria-label="আপনি কি রক্তদাতা?"><span id="jtt">আপনি কি রক্তদাতা?</span></span><button type="button" class="plus" id="jbtn" aria-label="রক্তদাতা হিসেবে নাম লিখুন" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button><span class="vb" id="jok" hidden role="img" aria-label="নাম জমা হয়েছে"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="f" id="rform" hidden>
       <input id="rn" placeholder="নাম">
       <select id="rg" aria-label="রক্তের গ্রুপ"></select>
       <select id="rdv" aria-label="বিভাগ"></select><select id="rd" aria-label="জেলা"></select><select id="ru" aria-label="উপজেলা"></select>
@@ -119,11 +143,38 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
       <input id="rl" type="date" aria-label="সর্বশেষ রক্তদানের তারিখ">
       <button class="save" id="rs">সংরক্ষণ করুন</button>
     </div>
-  </details>
+  </div>
 
   <p class="note" id="fn">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
-  <p class="dev">Developed by : Towhid M.</p>
-</div>
+  </div>
+<div class="foot"><a href="#" id="pp">Privacy Policy</a><div class="by">Developed by : Towhid M. <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="modal" id="ppm" hidden role="dialog" aria-modal="true" aria-labelledby="ppt"><div class="mbox"><button type="button" class="mx" id="ppx" aria-label="বন্ধ করুন">×</button>
+<h2 id="ppt">প্রাইভেসি পলিসি — Life Plus</h2>
+<p>সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬</p>
+<h3>১. আমরা কী তথ্য সংগ্রহ করি</h3>
+<ul><li>আপনি রক্তদাতা হিসেবে নাম লেখালে: নাম, রক্তের গ্রুপ, বিভাগ-জেলা-উপজেলা, ফোন নম্বর এবং (ঐচ্ছিক) সর্বশেষ রক্তদানের তারিখ।</li>
+<li>শুধু অ্যাপ দেখলে বা খুঁজলে আমরা আপনার নাম, ফোন নম্বর, অবস্থান (লোকেশন), কন্ট্যাক্ট বা অন্য কোনো ব্যক্তিগত তথ্য সংগ্রহ করি না।</li></ul>
+<h3>২. তথ্য কীভাবে ব্যবহার হয়</h3>
+<ul><li>রক্তের প্রয়োজনে মানুষ যাতে কাছের রক্তদাতাকে খুঁজে পায়, শুধু সেই কাজে।</li>
+<li>যাচাইয়ের পর রক্তদাতার নাম, রক্তের গ্রুপ ও এলাকা তালিকায় দেখা যায়। কেউ “নম্বর দেখুন” চাপলে ফোন নম্বর দেখা যায়।</li>
+<li>আপনার তথ্য বিজ্ঞাপনের জন্য ব্যবহার বা বিক্রি করা হয় না।</li></ul>
+<h3>৩. তথ্য কোথায় থাকে</h3>
+<ul><li>জমা দেওয়া তথ্য Google Firebase (Cloud Firestore) এ সংরক্ষিত থাকে।</li>
+<li>অ্যাপে কোনো বিজ্ঞাপন বা ট্র্যাকিং টুল নেই।</li>
+<li>বাংলা ফন্ট লোড করতে Google Fonts ব্যবহার হয়, তাই আপনার ইন্টারনেট ঠিকানা (IP) Google-এ যেতে পারে।</li>
+<li>আপনার ফোনে শুধু একটা ছোট সেটিং সংরক্ষিত থাকে (নাম জমা দেওয়া হয়েছে কি না)।</li></ul>
+<h3>৪. আপনার সম্মতি ও দায়িত্ব</h3>
+<ul><li>নাম লেখানোর মাধ্যমে আপনি সম্মতি দিচ্ছেন যে আপনার নাম, রক্তের গ্রুপ, এলাকা ও ফোন নম্বর রক্তের প্রয়োজনে আগ্রহী মানুষ দেখতে পারবে।</li>
+<li>শুধু নিজের সঠিক তথ্য দিন। অন্যের ফোন নম্বর তার অনুমতি ছাড়া দেবেন না।</li>
+<li>১৮ বছরের কম বয়সীদের রক্তদাতা হিসেবে নাম লেখার জন্য এই অ্যাপ নয়।</li></ul>
+<h3>৫. তথ্য মুছে ফেলা</h3>
+<p id="ppc"></p>
+<h3>৬. সতর্কতা</h3>
+<ul><li>এই অ্যাপ চিকিৎসা পরামর্শ দেয় না। জরুরি অবস্থায় আগে ৯৯৯ এ কল করুন।</li>
+<li>তালিকার তথ্য যাচাই করার চেষ্টা করা হয়, তবে কল করার আগে নিজেও নিশ্চিত হয়ে নিন।</li></ul>
+<h3>৭. পরিবর্তন</h3>
+<p>এই নীতি বদলালে অ্যাপের নতুন সংস্করণে হালনাগাদ করা হবে।</p>
+</div></div>
 
 <script>
 var G=["A+","A−","B+","B−","O+","O−","AB+","AB−"];
@@ -185,7 +236,7 @@ function submitCloud(n,g,a,z,p,l){
   var f={n:sv(n),g:sv(g),a:sv(a),z:sv(z),p:sv(p),l:sv(l),ok:{integerValue:"1"},approved:{booleanValue:false}};
   fetch(BASE+"/donors?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})}).then(function(r){
     if(!r.ok)throw 0;
-    $("rn").value=$("rp").value=$("rl").value="";$("ru").selectedIndex=0;$("reg").open=false;
+    $("rn").value=$("rp").value=$("rl").value="";$("ru").selectedIndex=0;closeForm();markSent();
     alert("ধন্যবাদ! যাচাইয়ের পর আপনার নাম তালিকায় আসবে।")
   }).catch(function(){alert("পাঠানো যায়নি। ইন্টারনেট চালু আছে কিনা দেখুন।")})
 }
@@ -243,8 +294,35 @@ $("rs").onclick=function(){
   var a=u;
   if(CLOUD){submitCloud(n,$("rg").value,a,$("rd").value,p,$("rl").value);return}var l=load();l.push({n:n,g:$("rg").value,a:a,z:$("rd").value,p:p,ok:1,l:$("rl").value});store(l);
   $("rn").value=$("rp").value=$("rl").value="";
-  $("reg").open=false;render();alert("আপনার নাম তালিকায় যোগ হয়েছে।")
+  closeForm();markSent();render();alert("আপনার নাম তালিকায় যোগ হয়েছে।")
 };
+function closeForm(){$("rform").hidden=true;$("jbtn").setAttribute("aria-expanded","false")}
+function showSent(){$("jbtn").hidden=true;$("jok").hidden=false;closeForm()}
+function markSent(){try{localStorage.setItem("donorSent","1")}catch(e){}showSent()}
+$("jbtn").onclick=function(){var h=$("rform").hidden;$("rform").hidden=!h;this.setAttribute("aria-expanded",h?"true":"false")};
+$("jok").onclick=function(){alert("আপনার তথ্য জমা হয়েছে। যাচাইয়ের পর তালিকায় আসবে।")};
+try{if(localStorage.getItem("donorSent")==="1")showSent()}catch(e){}
+var CONTACT="";
+$("ppc").textContent="আপনি চাইলে যেকোনো সময় আপনার তথ্য তালিকা থেকে মুছে ফেলার অনুরোধ করতে পারেন। ডেভেলপার Towhid M. এর সাথে যোগাযোগ করুন"+(CONTACT?": "+CONTACT:"।");
+$("pp").onclick=function(e){e.preventDefault();$("ppm").hidden=false};
+$("ppx").onclick=function(){$("ppm").hidden=true};
+$("ppm").onclick=function(e){if(e.target===this)this.hidden=true};
+(function(){
+var T="আপনি কি রক্তদাতা?",el=$("jtt"),cu=document.querySelector(".cur");
+if(!el)return;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){if(cu)cu.style.display="none";return}
+function clusters(t){var o=[];Array.from(t).forEach(function(ch){var l=o.length?o[o.length-1]:"";if(o.length&&(/\p{M}/u.test(ch)||ch==="\u200d"||l.slice(-1)==="\u09cd"))o[o.length-1]+=ch;else o.push(ch)});return o}
+var cl;try{cl=clusters(T)}catch(e){cl=Array.from(T)}
+var i=0,dir=1;
+function tick(){
+  el.textContent=cl.slice(0,i).join("");
+  var d;
+  if(dir===1){if(i<cl.length){i++;d=110}else{dir=-1;d=2000}}
+  else{if(i>0){i--;d=45}else{dir=1;d=500}}
+  setTimeout(tick,d)
+}
+tick()
+})();
 chips();render();
 sync();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
