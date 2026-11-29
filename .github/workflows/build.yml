@@ -68,7 +68,7 @@ jobs:
           x = '<?xml version="1.0" encoding="utf-8"?><shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#b3202a"/></shape>'
           open(R + 'drawable/splash.xml', 'w').write(x)
           S = R + 'values/styles.xml'
-          t = open(S).read().replace('<item name="android:background">@null</item>', '<item name="android:background">#b3202a</item>')
+          t = open(S).read().replace('<item name="android:background">@null</item>', '<item name="android:background">@null</item><item name="android:windowBackground">#b3202a</item>')
           open(S, 'w').write(t)
           EOF
       - name: Build APK
