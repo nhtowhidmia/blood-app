@@ -110,6 +110,14 @@ body{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-
 .mbox p,.mbox li{font-size:13px;color:var(--mute);margin:4px 0}
 .mbox ul{margin:4px 0;padding-left:18px}
 .mx{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.atabs{display:flex;gap:6px;margin:8px 0;border-bottom:2px solid var(--line)}
+.atab{flex:1;background:none;border:0;color:var(--mute);font:inherit;font-weight:500;padding:8px 4px;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.atab[aria-selected=true]{color:var(--red);border-color:var(--red);font-weight:700}
+.adb{display:grid;gap:6px;flex:none}
+.adb .call{padding:7px 10px;font-size:13px}
+.adb .adel{background:var(--card);color:var(--red);border:1px solid var(--line)}
+.aderr{color:var(--red);font-size:13px;margin:0;min-height:1em}
+.adout{margin-top:14px;width:100%;font:inherit;background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:9px;cursor:pointer}
 option{background:var(--card);color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-offset:0;border-color:#c9bfbd}
@@ -147,7 +155,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 
   <p class="note" id="fn">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
   </div>
-<div class="foot"><a href="#" id="pp">Privacy Policy</a><div class="by">Developed by : Towhid M. <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="foot"><a href="#" id="pp">Privacy Policy</a><div class="by" id="by">Developed by : Towhid M. <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div class="modal" id="ppm" hidden role="dialog" aria-modal="true" aria-labelledby="ppt"><div class="mbox"><button type="button" class="mx" id="ppx" aria-label="বন্ধ করুন">×</button>
 <h2 id="ppt">প্রাইভেসি পলিসি — Life Plus</h2>
 <p>সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬</p>
@@ -176,6 +184,21 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 <p>এই নীতি বদলালে অ্যাপের নতুন সংস্করণে হালনাগাদ করা হবে।</p>
 </div></div>
 
+<div class="modal" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="adtt"><div class="mbox">
+<button type="button" class="mx" id="adx" aria-label="বন্ধ করুন">×</button>
+<h2 id="adtt">অ্যাডমিন</h2>
+<div id="adl" class="f">
+<input id="ade" type="email" placeholder="ইমেইল" autocomplete="username">
+<input id="adp" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+<button type="button" class="save" id="adg">ঢুকুন</button>
+<p id="ader" class="aderr"></p>
+</div>
+<div id="adv" hidden>
+<div class="atabs"><button type="button" class="atab" id="adt1" aria-selected="true">অপেক্ষমাণ <span id="adn1"></span></button><button type="button" class="atab" id="adt2" aria-selected="false">অনুমোদিত <span id="adn2"></span></button></div>
+<div id="adlist"></div>
+<button type="button" class="adout" id="ado">বের হন</button>
+</div>
+</div></div>
 <script>
 var G=["A+","A−","B+","B−","O+","O−","AB+","AB−"];
 var donors=[
@@ -323,6 +346,60 @@ function tick(){
 }
 tick()
 })();
+var AD={tok:"",tab:"p",p:[],a:[]};
+function adH(){return{"Content-Type":"application/json","Authorization":"Bearer "+AD.tok}}
+function adOut(m){AD.tok="";AD.p=[];AD.a=[];$("adv").hidden=true;$("adl").hidden=false;$("ader").textContent=m||""}
+function adQuery(flag){
+  var body={structuredQuery:{from:[{collectionId:"donors"}],where:{fieldFilter:{field:{fieldPath:"approved"},op:"EQUAL",value:{booleanValue:flag}}},limit:300}};
+  return fetch(BASE+":runQuery?key="+FB.key,{method:"POST",headers:adH(),body:JSON.stringify(body)}).then(function(r){
+    if(r.status===401||r.status===403)throw "auth";
+    return r.json()
+  }).then(function(a){
+    if(!Array.isArray(a))throw "auth";
+    return a.filter(function(x){return x.document}).map(function(x){var o=fv(x.document.fields);o.id=x.document.name.split("/").pop();return o})
+  })
+}
+function adLoad(){
+  $("adlist").innerHTML='<div class="empty">তথ্য আনা হচ্ছে...</div>';
+  Promise.all([adQuery(false),adQuery(true)]).then(function(r){AD.p=r[0];AD.a=r[1];adDraw()}).catch(function(e){
+    if(e==="auth")adOut("অনুমতি নেই বা সেশন শেষ। আবার ঢুকুন।");
+    else $("adlist").innerHTML='<div class="empty">তথ্য আনা যায়নি। ইন্টারনেট দেখুন।</div>'
+  })
+}
+function adRow(x,pend){
+  return '<div class="item"><div class="badge">'+esc(x.g||"")+'</div><div class="info"><b>'+esc(x.n||"")+'</b><small>'+esc(x.a||"")+(x.z?", "+esc(x.z):"")+" · "+esc(x.p||"")+(x.l?" · শেষ: "+esc(x.l):"")+'</small></div><div class="adb">'+(pend?'<button type="button" class="call" data-a="ok" data-i="'+x.id+'">অনুমোদন</button>':"")+'<button type="button" class="call adel" data-a="del" data-i="'+x.id+'">মুছুন</button></div></div>'
+}
+function adDraw(){
+  var pend=AD.tab==="p",l=pend?AD.p:AD.a;
+  $("adn1").textContent="("+AD.p.length+")";$("adn2").textContent="("+AD.a.length+")";
+  $("adt1").setAttribute("aria-selected",pend?"true":"false");$("adt2").setAttribute("aria-selected",pend?"false":"true");
+  $("adlist").innerHTML=l.length?l.map(function(x){return adRow(x,pend)}).join(""):'<div class="empty">'+(pend?"অপেক্ষমাণ কোনো নাম নেই।":"কোনো অনুমোদিত নাম নেই।")+"</div>"
+}
+function adOk(r){if(!r.ok)throw 0}
+function adApprove(id){return fetch(BASE+"/donors/"+id+"?updateMask.fieldPaths=approved&key="+FB.key,{method:"PATCH",headers:adH(),body:JSON.stringify({fields:{approved:{booleanValue:true}}})}).then(adOk)}
+function adDelete(id){return fetch(BASE+"/donors/"+id+"?key="+FB.key,{method:"DELETE",headers:adH()}).then(adOk)}
+$("adg").onclick=function(){
+  var em=$("ade").value.trim(),pw=$("adp").value;
+  if(!em||!pw){$("ader").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return}
+  $("ader").textContent="অপেক্ষা করুন...";
+  fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})}).then(function(j){
+    AD.tok=j.idToken;$("adp").value="";$("ader").textContent="";$("adl").hidden=true;$("adv").hidden=false;adLoad()
+  }).catch(function(){$("ader").textContent="ইমেইল বা পাসওয়ার্ড ভুল, অথবা ইন্টারনেট নেই।"})
+};
+$("adlist").onclick=function(e){
+  var b=e.target.closest("button[data-a]");if(!b)return;
+  var id=b.getAttribute("data-i"),a=b.getAttribute("data-a");
+  if(a==="del"&&!confirm("এই নামটা মুছে ফেলবেন? ফেরত আনা যাবে না।"))return;
+  b.disabled=true;
+  (a==="ok"?adApprove(id):adDelete(id)).then(function(){adLoad();sync()}).catch(function(){b.disabled=false;alert("কাজটা হয়নি। বের হয়ে আবার ঢুকে চেষ্টা করুন।")})
+};
+$("adt1").onclick=function(){AD.tab="p";adDraw()};
+$("adt2").onclick=function(){AD.tab="a";adDraw()};
+$("ado").onclick=function(){adOut("")};
+$("adx").onclick=function(){$("adm").hidden=true};
+$("adm").onclick=function(e){if(e.target===this)this.hidden=true};
+var bt=0,btt;
+$("by").onclick=function(){bt++;clearTimeout(btt);btt=setTimeout(function(){bt=0},2500);if(bt>=5){bt=0;$("adm").hidden=false}};
 chips();render();
 sync();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
