@@ -110,6 +110,26 @@ body{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-
 .mbox p,.mbox li{font-size:13px;color:var(--mute);margin:4px 0}
 .mbox ul{margin:4px 0;padding-left:18px}
 .mx{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.tab{font-size:14px;line-height:1.25}
+.item.hosp{cursor:pointer}
+.tag{display:inline-block;background:var(--soft);color:var(--red);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.tag.okt{background:rgba(29,122,74,.14);color:var(--ok)}
+#hdp{position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 28px}
+#hdp>*{max-width:560px;margin-left:auto;margin-right:auto}
+.hdw{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hdb{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.hdt{font-weight:700;font-size:18px;line-height:1.3}
+.hdc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.hl{margin:8px 0;font-size:14px}
+.hl.sm{font-size:12px;color:var(--mute)}
+.hbtn{display:flex;gap:8px;margin-top:10px}
+.hbtn .call{flex:1;text-align:center}
+.call.mapb{background:var(--card);color:var(--red);border:1px solid var(--line)}
+.hh{margin:18px 0 4px;font-size:15px}
+.dcard small{display:block}
+input[type=checkbox]{width:18px;height:18px;padding:0}
+.cbr{display:flex;align-items:center;gap:8px;font-size:14px}
+.atab{font-size:13px}
 .atabs{display:flex;gap:6px;margin:8px 0;border-bottom:2px solid var(--line)}
 .atab{flex:1;background:none;border:0;color:var(--mute);font:inherit;font-weight:500;padding:8px 4px;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
 .atab[aria-selected=true]{color:var(--red);border-color:var(--red);font-weight:700}
@@ -132,11 +152,12 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-t="donor" aria-selected="true">রক্তদাতা</button>
     <button class="tab" role="tab" data-t="amb" aria-selected="false">অ্যাম্বুলেন্স</button>
-    <button class="tab" role="tab" data-t="doc" aria-selected="false">ডাক্তার</button>
+    <button class="tab" role="tab" data-t="hd" aria-selected="false">হাসপাতাল ও ডাক্তার</button>
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><select id="dv" aria-label="বিভাগ"></select><select id="dt" aria-label="জেলা"></select></div>
   <select id="ut" aria-label="উপজেলা" style="margin-bottom:8px"></select>
+  <select id="sp" aria-label="বিশেষজ্ঞতা" style="margin-bottom:8px" hidden></select>
     <div class="chips" id="chips"></div>
   <div id="list"></div>
 
@@ -155,6 +176,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 
   <p class="note" id="fn">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
   </div>
+<div id="hdp" hidden></div>
 <div class="foot"><a href="#" id="pp">Privacy Policy</a><div class="by" id="by">Developed by : Towhid M. <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div class="modal" id="ppm" hidden role="dialog" aria-modal="true" aria-labelledby="ppt"><div class="mbox"><button type="button" class="mx" id="ppx" aria-label="বন্ধ করুন">×</button>
 <h2 id="ppt">প্রাইভেসি পলিসি — Life Plus</h2>
@@ -194,7 +216,10 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 <p id="ader" class="aderr"></p>
 </div>
 <div id="adv" hidden>
-<div class="atabs"><button type="button" class="atab" id="adt1" aria-selected="true">অপেক্ষমাণ <span id="adn1"></span></button><button type="button" class="atab" id="adt2" aria-selected="false">অনুমোদিত <span id="adn2"></span></button></div>
+<div class="atabs" id="adsec"><button type="button" class="atab" data-c="donor" aria-selected="true">রক্তদাতা</button><button type="button" class="atab" data-c="amb" aria-selected="false">অ্যাম্বুলেন্স</button><button type="button" class="atab" data-c="hosp" aria-selected="false">হাসপাতাল</button><button type="button" class="atab" data-c="doc" aria-selected="false">ডাক্তার</button></div>
+<div class="atabs" id="adsub"><button type="button" class="atab" id="adt1" aria-selected="true">অপেক্ষমাণ <span id="adn1"></span></button><button type="button" class="atab" id="adt2" aria-selected="false">অনুমোদিত <span id="adn2"></span></button></div>
+<div id="adadd" hidden><button type="button" class="save" id="adnew" style="width:100%"></button></div>
+<div class="f" id="adform" hidden></div>
 <div id="adlist"></div>
 <button type="button" class="adout" id="ado">বের হন</button>
 </div>
@@ -230,24 +255,25 @@ var cur=[];
 var NOTES={
 donor:"রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। নতুন নাম যাচাইয়ের পর তালিকায় আসে। সত্যিকারের জরুরি প্রয়োজন ছাড়া দাতাকে বিরক্ত করবেন না।",
 amb:"অ্যাম্বুলেন্স খুঁজতে জেলা ও এলাকা বেছে নিন। কল করার আগে রোগীর অবস্থা, কোথা থেকে কোথায় যাবেন ও আনুমানিক ভাড়া জেনে নিন। সবচেয়ে জরুরি অবস্থায় আগে ৯৯৯ এ কল করুন।",
-doc:"ডাক্তার খুঁজতে জেলা ও এলাকা বেছে নিন। কল করার আগে চেম্বারের সময় ও ভিজিট জেনে নিন। গুরুতর অসুস্থতায় দেরি না করে নিকটস্থ হাসপাতালে যান বা ৯৯৯ এ কল করুন। ফোনে স্বাস্থ্য পরামর্শ: ১৬২৬৩।"
+hd:"হাসপাতাল খুঁজতে জেলা ও উপজেলা বেছে নিন, তারপর হাসপাতালে চাপলে ডাক্তারদের তালিকা দেখা যাবে। সময়সূচি ও ভিজিট বদলাতে পারে, তাই কল করে নিশ্চিত হয়ে যান। গুরুতর অবস্থায় দেরি না করে ৯৯৯ এ কল করুন। ফোনে স্বাস্থ্য পরামর্শ: ১৬২৬৩।"
 };
-var EMPTY={donor:"এই এলাকায় কোনো রক্তদাতা পাওয়া যায়নি। অন্য এলাকার নাম লিখে দেখুন।",amb:"এই এলাকায় কোনো অ্যাম্বুলেন্সের তথ্য নেই। অন্য এলাকা বা জেলা বেছে দেখুন।",doc:"এই এলাকায় কোনো ডাক্তারের তথ্য নেই। অন্য এলাকা বা জেলা বেছে দেখুন।"};
+var EMPTY={donor:"এই এলাকায় কোনো রক্তদাতা পাওয়া যায়নি। অন্য এলাকার নাম লিখে দেখুন।",amb:"এই এলাকায় কোনো অ্যাম্বুলেন্সের তথ্য নেই। অন্য এলাকা বা জেলা বেছে দেখুন।",hd:"এই এলাকায় কোনো হাসপাতালের তথ্য নেই। অন্য এলাকা, ধরন বা জেলা বেছে দেখুন।"};
 var FB={project:"life-plus-com",key:"AIzaSyCHAJN8r0v0fNl4KyRPypbKmetVHgl4ZxI"};
 var CLOUD=FB.project.indexOf("YOUR_")!==0&&FB.key.indexOf("YOUR_")!==0;
-var cd={donors:[],amb:[],doc:[]},cstate="";
+var cd={donors:[],amb:[],doc:[],hosp:[]},cstate="";
+var HT=["সরকারি","বেসরকারি","ক্লিনিক","ডায়াগনস্টিক","চেম্বার"],htype=null;
 var BASE="https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents";
 function fv(f){var o={};for(var k in f){var v=f[k];o[k]=v.stringValue!==undefined?v.stringValue:v.booleanValue!==undefined?v.booleanValue:v.integerValue!==undefined?Number(v.integerValue):""}return o}
 function loadCol(col,key){
   var body={structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:"approved"},op:"EQUAL",value:{booleanValue:true}}},limit:500}};
   return fetch(BASE+":runQuery?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(a){
-    cd[key]=a.filter(function(x){return x.document}).map(function(x){return fv(x.document.fields)})
+    cd[key]=a.filter(function(x){return x.document}).map(function(x){var o=fv(x.document.fields);o.id=x.document.name.split("/").pop();return o})
   })
 }
 function sync(){
   if(!CLOUD)return;
   cstate="loading";render();
-  Promise.all([loadCol("donors","donors"),loadCol("ambulances","amb"),loadCol("doctors","doc")]).then(function(){cstate="ok"}).catch(function(){cstate="err"}).then(render)
+  Promise.all([loadCol("donors","donors"),loadCol("ambulances","amb"),loadCol("hospitals","hosp").catch(function(){cd.hosp=[]}),loadCol("doctors","doc").catch(function(){cd.doc=[]})]).then(function(){cstate="ok"}).catch(function(){cstate="err"}).then(render)
 }
 function emptyMsg(){
   if(CLOUD&&cstate==="loading")return "তথ্য আনা হচ্ছে...";
@@ -270,27 +296,41 @@ function esc(s){var d=document.createElement("div");d.textContent=s;return d.inn
 function load(){try{var v=localStorage.getItem("mydonors");return v?JSON.parse(v):[]}catch(e){return []}}
 function store(a){try{localStorage.setItem("mydonors",JSON.stringify(a))}catch(e){}}
 function tel(p){return "tel:"+p.replace(/[^0-9+]/g,"")}
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return"০১২৩৪৫৬৭৮৯"[d]})}
 function chips(){
   var c=$("chips");c.innerHTML="";
-  if(tab!=="donor")return;
-  G.forEach(function(g){
+  var list=tab==="donor"?G:tab==="hd"?HT:null;
+  if(!list)return;
+  list.forEach(function(g){
+    var on=tab==="donor"?grp===g:htype===g;
     var b=document.createElement("button");b.className="chip";b.textContent=g;
-    b.setAttribute("aria-pressed",grp===g);
-    b.onclick=function(){grp=grp===g?null:g;chips();render()};
+    b.setAttribute("aria-pressed",on);
+    b.onclick=function(){if(tab==="donor")grp=grp===g?null:g;else htype=htype===g?null:g;chips();render()};
     c.appendChild(b)
   })
+}
+function fillSp(){
+  var el=$("sp"),v=el.value,set={};
+  cd.doc.forEach(function(d){if(d.s)set[d.s]=1});
+  var arr=Object.keys(set).sort(),k=arr.join("|");
+  if(el.getAttribute("data-k")!==k){fill(el,arr,"সব বিশেষজ্ঞতা");el.setAttribute("data-k",k);el.value=arr.indexOf(v)>-1?v:""}
 }
 function render(){
   if(CLOUD)$("fn").textContent=NOTES[tab];
   var q="",dv=$("dv").value,dt=$("dt").value,h="",rows;
   var ut=$("ut").value;
   function inZ(x){var z=dt?x.z===dt:dv?DIV[dv].indexOf(x.z)>-1:true;return z&&(!ut||String(x.a||"").indexOf(ut)>-1)}
+  $("sp").hidden=tab!=="hd";
+  if(tab==="hd")fillSp();
   var all=CLOUD?cd.donors:donors.concat(load());
-  if(tab==="donor")rows=all.filter(function(x){return(!grp||x.g===grp)&&inZ(x)&&(!q||String(x.a||"").indexOf(q)>-1)});
-  else rows=(tab==="amb"?(CLOUD?cd.amb:ambs):(CLOUD?cd.doc:docs)).filter(function(x){return inZ(x)&&(!q||String(x.a||"").indexOf(q)>-1)});
+  if(tab==="donor")rows=all.filter(function(x){return(!grp||x.g===grp)&&inZ(x)});
+  else if(tab==="amb")rows=(CLOUD?cd.amb:ambs).filter(inZ);
+  else{var sp=$("sp").value;rows=(CLOUD?cd.hosp:[]).filter(function(x){return inZ(x)&&(!htype||x.t===htype)&&(!sp||cd.doc.some(function(d){return d.h===x.id&&d.s===sp}))})}
   rows.forEach(function(x,i){
     if(tab==="donor")h+='<div class="item"><div class="badge">'+esc(x.g)+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.a)+(x.z?', '+esc(x.z):'')+' · <span class="'+(st(x)?'ok':'')+'">'+(st(x)?'এখন দিতে পারবেন':'এখন পারবেন না')+'</span>'+(x.l?'<br>শেষ রক্তদান: '+esc(x.l):'')+'</small></div><button class="call rv" data-i="'+i+'">নম্বর দেখুন</button></div>';
-    else h+='<div class="item"><div class="badge">'+(tab==="amb"?"🚑":"🩺")+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+(x.e?'<br>'+esc(x.e):'')+'</small></div><a class="call" href="'+tel(x.p)+'">কল</a></div>'
+    else if(tab==="amb")h+='<div class="item"><div class="badge">🚑</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+(x.e?'<br>'+esc(x.e):'')+'</small></div><a class="call" href="'+tel(x.p||"")+'">কল</a></div>';
+    else{var nd=cd.doc.filter(function(d){return d.h===x.id}).length;
+      h+='<div class="item hosp" data-h="'+esc(x.id)+'" role="button" tabindex="0"><div class="badge">🏥</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.t||"")+' · '+esc(x.a||"")+(x.z?', '+esc(x.z):'')+'<br>'+(x.e24?'<span class="ok">২৪ ঘণ্টা ইমার্জেন্সি</span> · ':'')+(nd?bn(nd)+' জন ডাক্তার':'ডাক্তারের তথ্য নেই')+'</small></div>'+(x.p?'<a class="call" href="'+tel(x.p)+'">কল</a>':'')+'</div>'}
   });
   cur=rows;$("list").innerHTML=h||'<div class="empty">'+emptyMsg()+'</div>';
   $("reg").style.display=tab==="donor"?"":"none";
@@ -307,7 +347,8 @@ fill($("rdv"),Object.keys(DIV));fill($("rd"),DIV[$("rdv").value]);fill($("ru"),U
 $("dv").onchange=function(){fill($("dt"),DIV[$("dv").value]||[],"সব জেলা");fill($("ut"),[],"সব উপজেলা");render()};
 $("dt").onchange=function(){fill($("ut"),UPA[$("dt").value]||[],"সব উপজেলা");render()};
 $("ut").onchange=render;
-$("list").onclick=function(e){var b=e.target.closest(".rv");if(!b)return;var x=cur[b.dataset.i];if(!x)return;if(!confirm("রক্তের জরুরি প্রয়োজনে কল করছেন তো? দাতাকে অযথা বিরক্ত করবেন না।"))return;b.outerHTML='<a class="call" href="'+tel(x.p)+'">'+esc(x.p)+'</a>'};
+$("sp").onchange=render;
+$("list").onclick=function(e){var hc=e.target.closest(".hosp");if(hc&&!e.target.closest("a")){openHosp(hc.getAttribute("data-h"));return}var b=e.target.closest(".rv");if(!b)return;var x=cur[b.dataset.i];if(!x)return;if(!confirm("রক্তের জরুরি প্রয়োজনে কল করছেন তো? দাতাকে অযথা বিরক্ত করবেন না।"))return;b.outerHTML='<a class="call" href="'+tel(x.p)+'">'+esc(x.p)+'</a>'};
 $("rdv").onchange=function(){fill($("rd"),DIV[$("rdv").value]);fill($("ru"),UPA[$("rd").value]||[],"উপজেলা বেছে নিন")};
 $("rd").onchange=function(){fill($("ru"),UPA[$("rd").value]||[],"উপজেলা বেছে নিন")};
 $("rg").innerHTML=G.map(function(g){return"<option>"+g+"</option>"}).join("");
@@ -318,6 +359,32 @@ $("rs").onclick=function(){
   if(CLOUD){submitCloud(n,$("rg").value,a,$("rd").value,p,$("rl").value);return}var l=load();l.push({n:n,g:$("rg").value,a:a,z:$("rd").value,p:p,ok:1,l:$("rl").value});store(l);
   $("rn").value=$("rp").value=$("rl").value="";
   closeForm();markSent();render();alert("আপনার নাম তালিকায় যোগ হয়েছে।")
+};
+var HID=null,dsp="";
+function hospById(id){return cd.hosp.filter(function(x){return x.id===id})[0]}
+function mapUrl(x){return"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([x.n,x.ad,x.a,x.z,"বাংলাদেশ"].filter(Boolean).join(", "))}
+function drawHosp(){
+  var x=hospById(HID);if(!x){hideHosp();return}
+  var ds=cd.doc.filter(function(d){return d.h===HID}).sort(function(a,b){return String(a.s).localeCompare(String(b.s))||String(a.n).localeCompare(String(b.n))});
+  var sps=[];ds.forEach(function(d){if(d.s&&sps.indexOf(d.s)<0)sps.push(d.s)});
+  var shown=dsp?ds.filter(function(d){return d.s===dsp}):ds;
+  var h='<div class="hdw"><button type="button" class="hdb" id="hdback" aria-label="পেছনে যান">←</button><div class="hdt">'+esc(x.n)+'</div></div><div class="hdc">';
+  h+='<div><span class="tag">'+esc(x.t||"")+'</span>'+(x.e24?'<span class="tag okt">২৪ ঘণ্টা ইমার্জেন্সি</span>':'')+'</div>';
+  h+='<p class="hl">'+esc((x.ad?x.ad+", ":"")+(x.a||"")+(x.z?", "+x.z:""))+'</p>';
+  if(x.f)h+='<p class="hl">সুবিধা: '+esc(x.f)+'</p>';
+  h+='<div class="hbtn">'+(x.p?'<a class="call" href="'+tel(x.p)+'">কল করুন</a>':'')+'<a class="call mapb" target="_blank" rel="noopener" href="'+mapUrl(x)+'">ম্যাপে দেখুন</a></div>';
+  h+='<p class="hl sm">'+(x.u?'সর্বশেষ হালনাগাদ: '+esc(x.u)+' · ':'')+'কল করে নিশ্চিত হয়ে যান।</p></div>';
+  h+='<h3 class="hh">ডাক্তারের তালিকা ('+bn(ds.length)+')</h3>';
+  if(sps.length>1)h+='<div class="chips">'+[""].concat(sps).map(function(sp){return'<button type="button" class="chip" data-sp="'+esc(sp)+'" aria-pressed="'+(dsp===sp)+'">'+(sp?esc(sp):"সব")+'</button>'}).join("")+'</div>';
+  h+=shown.length?shown.map(function(d){return'<div class="item dcard"><div class="badge">🩺</div><div class="info"><b>'+esc(d.n)+'</b><small>'+esc(d.s||"")+(d.d?' · '+esc(d.d):'')+'</small>'+(d.sc?'<small>সময়: '+esc(d.sc)+'</small>':'')+(d.v?'<small>ভিজিট: '+esc(d.v)+'</small>':'')+'</div>'+(d.p?'<a class="call" href="'+tel(d.p)+'">কল</a>':'')+'</div>'}).join(""):'<div class="empty">এই হাসপাতালের ডাক্তারের তথ্য এখনো যোগ করা হয়নি।</div>';
+  $("hdp").innerHTML=h
+}
+function openHosp(id){HID=id;dsp="";drawHosp();$("hdp").hidden=false;$("hdp").scrollTop=0;document.body.style.overflow="hidden";try{history.pushState({hd:1},"")}catch(e){}}
+function hideHosp(){$("hdp").hidden=true;document.body.style.overflow=""}
+window.addEventListener("popstate",function(){if(!$("hdp").hidden)hideHosp()});
+$("hdp").onclick=function(e){
+  if(e.target.closest("#hdback")){if(history.state&&history.state.hd)history.back();else hideHosp();return}
+  var c=e.target.closest("[data-sp]");if(c){dsp=c.getAttribute("data-sp");drawHosp()}
 };
 function closeForm(){$("rform").hidden=true;$("jbtn").setAttribute("aria-expanded","false")}
 function showSent(){$("jbtn").hidden=true;$("jok").hidden=false;closeForm()}
@@ -346,11 +413,14 @@ function tick(){
 }
 tick()
 })();
-var AD={tok:"",tab:"p",p:[],a:[]};
+var COLN={donor:"donors",amb:"ambulances",hosp:"hospitals",doc:"doctors"};
+var NAMEBN={amb:"অ্যাম্বুলেন্স",hosp:"হাসপাতাল",doc:"ডাক্তার"};
+var SPL=["মেডিসিন","শিশু","গাইনি ও প্রসূতি","হৃদরোগ","সার্জারি","অর্থোপেডিক","চক্ষু","নাক-কান-গলা (ENT)","চর্ম ও যৌন","স্নায়ুরোগ (নিউরো)","মনোরোগ","কিডনি","ডায়াবেটিস ও হরমোন","গ্যাস্ট্রোএন্টারোলজি","ইউরোলজি","ক্যান্সার","দন্ত","জরুরি চিকিৎসা","জেনারেল ফিজিশিয়ান","রেডিওলজি","প্যাথলজি"];
+var AD={tok:"",c:"donor",tab:"p",dp:[],da:[],amb:[],hosp:[],doc:[],edit:null,form:false};
 function adH(){return{"Content-Type":"application/json","Authorization":"Bearer "+AD.tok}}
-function adOut(m){AD.tok="";AD.p=[];AD.a=[];$("adv").hidden=true;$("adl").hidden=false;$("ader").textContent=m||""}
-function adQuery(flag){
-  var body={structuredQuery:{from:[{collectionId:"donors"}],where:{fieldFilter:{field:{fieldPath:"approved"},op:"EQUAL",value:{booleanValue:flag}}},limit:300}};
+function adOut(m){AD.tok="";AD.dp=[];AD.da=[];AD.amb=[];AD.hosp=[];AD.doc=[];AD.form=false;AD.edit=null;$("adv").hidden=true;$("adl").hidden=false;$("ader").textContent=m||""}
+function adQuery(col,flag){
+  var body={structuredQuery:{from:[{collectionId:col}],where:{fieldFilter:{field:{fieldPath:"approved"},op:"EQUAL",value:{booleanValue:flag}}},limit:500}};
   return fetch(BASE+":runQuery?key="+FB.key,{method:"POST",headers:adH(),body:JSON.stringify(body)}).then(function(r){
     if(r.status===401||r.status===403)throw "auth";
     return r.json()
@@ -361,38 +431,117 @@ function adQuery(flag){
 }
 function adLoad(){
   $("adlist").innerHTML='<div class="empty">তথ্য আনা হচ্ছে...</div>';
-  Promise.all([adQuery(false),adQuery(true)]).then(function(r){AD.p=r[0];AD.a=r[1];adDraw()}).catch(function(e){
-    if(e==="auth")adOut("অনুমতি নেই বা সেশন শেষ। আবার ঢুকুন।");
+  Promise.all([adQuery("donors",false),adQuery("donors",true),adQuery("ambulances",true),adQuery("hospitals",true),adQuery("doctors",true)]).then(function(r){
+    AD.dp=r[0];AD.da=r[1];AD.amb=r[2];AD.hosp=r[3];AD.doc=r[4];adDraw()
+  }).catch(function(e){
+    if(e==="auth")adOut("অনুমতি নেই বা সেশন শেষ। Rules আর পাসওয়ার্ড দেখে আবার ঢুকুন।");
     else $("adlist").innerHTML='<div class="empty">তথ্য আনা যায়নি। ইন্টারনেট দেখুন।</div>'
   })
 }
+function adHn(id){var h=AD.hosp.filter(function(y){return y.id===id})[0];return h?h.n:"(হাসপাতাল মুছে গেছে)"}
 function adRow(x,pend){
   return '<div class="item"><div class="badge">'+esc(x.g||"")+'</div><div class="info"><b>'+esc(x.n||"")+'</b><small>'+esc(x.a||"")+(x.z?", "+esc(x.z):"")+" · "+esc(x.p||"")+(x.l?" · শেষ: "+esc(x.l):"")+'</small></div><div class="adb">'+(pend?'<button type="button" class="call" data-a="ok" data-i="'+x.id+'">অনুমোদন</button>':"")+'<button type="button" class="call adel" data-a="del" data-i="'+x.id+'">মুছুন</button></div></div>'
 }
+function adRow2(c,x){
+  var b=c==="amb"?"🚑":c==="hosp"?"🏥":"🩺";
+  var sub=c==="amb"?[x.d,(x.a||"")+(x.z?", "+x.z:""),x.p]:c==="hosp"?[x.t,(x.a||"")+(x.z?", "+x.z:""),x.p]:[x.s,adHn(x.h),x.sc];
+  return '<div class="item"><div class="badge">'+b+'</div><div class="info"><b>'+esc(x.n||"")+'</b><small>'+sub.filter(Boolean).map(esc).join(" · ")+'</small></div><div class="adb"><button type="button" class="call" data-a="edit" data-i="'+x.id+'">সম্পাদনা</button><button type="button" class="call adel" data-a="del" data-i="'+x.id+'">মুছুন</button></div></div>'
+}
 function adDraw(){
-  var pend=AD.tab==="p",l=pend?AD.p:AD.a;
-  $("adn1").textContent="("+AD.p.length+")";$("adn2").textContent="("+AD.a.length+")";
-  $("adt1").setAttribute("aria-selected",pend?"true":"false");$("adt2").setAttribute("aria-selected",pend?"false":"true");
-  $("adlist").innerHTML=l.length?l.map(function(x){return adRow(x,pend)}).join(""):'<div class="empty">'+(pend?"অপেক্ষমাণ কোনো নাম নেই।":"কোনো অনুমোদিত নাম নেই।")+"</div>"
+  var c=AD.c,i,secs=document.querySelectorAll("#adsec .atab");
+  for(i=0;i<secs.length;i++)secs[i].setAttribute("aria-selected",secs[i].getAttribute("data-c")===c?"true":"false");
+  $("adsub").hidden=c!=="donor"||AD.form;
+  $("adadd").hidden=c==="donor"||AD.form;
+  $("adform").hidden=!AD.form;$("adlist").hidden=AD.form;
+  if(c!=="donor")$("adnew").textContent="+ নতুন "+NAMEBN[c]+" যোগ করুন";
+  if(AD.form)return;
+  if(c==="donor"){
+    var pend=AD.tab==="p",l=pend?AD.dp:AD.da;
+    $("adn1").textContent="("+AD.dp.length+")";$("adn2").textContent="("+AD.da.length+")";
+    $("adt1").setAttribute("aria-selected",pend?"true":"false");$("adt2").setAttribute("aria-selected",pend?"false":"true");
+    $("adlist").innerHTML=l.length?l.map(function(x){return adRow(x,pend)}).join(""):'<div class="empty">'+(pend?"অপেক্ষমাণ কোনো নাম নেই।":"কোনো অনুমোদিত নাম নেই।")+"</div>"
+  }else{
+    var arr=AD[c].slice().sort(function(a,b){return String(a.n).localeCompare(String(b.n))});
+    $("adlist").innerHTML=arr.length?arr.map(function(x){return adRow2(c,x)}).join(""):'<div class="empty">এখনো কিছু যোগ করা হয়নি।</div>'
+  }
 }
 function adOk(r){if(!r.ok)throw 0}
 function adApprove(id){return fetch(BASE+"/donors/"+id+"?updateMask.fieldPaths=approved&key="+FB.key,{method:"PATCH",headers:adH(),body:JSON.stringify({fields:{approved:{booleanValue:true}}})}).then(adOk)}
-function adDelete(id){return fetch(BASE+"/donors/"+id+"?key="+FB.key,{method:"DELETE",headers:adH()}).then(adOk)}
+function adDel(col,id){return fetch(BASE+"/"+col+"/"+id+"?key="+FB.key,{method:"DELETE",headers:adH()}).then(adOk)}
+function adDelHosp(id){return Promise.all(AD.doc.filter(function(d){return d.h===id}).map(function(d){return adDel("doctors",d.id)})).then(function(){return adDel("hospitals",id)})}
+function adBuild(it){
+  var c=AD.c,h='<h3 style="margin:0">'+(it?"সম্পাদনা: ":"নতুন ")+NAMEBN[c]+'</h3>';
+  var I=function(id,ph,t){return'<input id="af_'+id+'" type="'+(t||"text")+'" placeholder="'+ph+'" autocomplete="off">'};
+  var L='<select id="af_dv"></select><select id="af_z"></select><select id="af_a"></select>';
+  if(c==="amb")h+=I("n","নাম বা সংস্থা *")+I("d","বিবরণ (যেমন ২৪ ঘণ্টা, এসি, আইসিইউ)")+L+I("p","ফোন নম্বর *","tel")+I("e","ভাড়া বা বাড়তি তথ্য (ঐচ্ছিক)");
+  if(c==="hosp")h+=I("n","হাসপাতাল বা ক্লিনিকের নাম *")+'<select id="af_t"></select>'+L+I("ad","ঠিকানা (ঐচ্ছিক)")+I("p","ইমার্জেন্সি বা যোগাযোগ নম্বর *","tel")+'<label class="cbr"><input type="checkbox" id="af_e24"> ২৪ ঘণ্টা ইমার্জেন্সি আছে</label>'+I("f","সুবিধা (যেমন ICU, ব্লাড ব্যাংক, অ্যাম্বুলেন্স)");
+  if(c==="doc")h+='<select id="af_h"></select>'+I("n","ডাক্তারের নাম *")+'<input id="af_s" list="spl" placeholder="বিশেষজ্ঞতা * (যেমন মেডিসিন)" autocomplete="off"><datalist id="spl">'+SPL.map(function(x){return'<option value="'+x+'">'}).join("")+'</datalist>'+I("d","ডিগ্রি (যেমন MBBS, FCPS)")+I("sc","কোন দিন কখন বসেন")+I("v","ভিজিট (ঐচ্ছিক)")+I("p","ফোন বা সিরিয়ালের নম্বর (ঐচ্ছিক)","tel");
+  h+='<button type="button" class="save" id="afs">সংরক্ষণ করুন</button><button type="button" class="adout" id="afc" style="margin-top:0">বাতিল</button>';
+  $("adform").innerHTML=h;
+  var set=function(id,v){var e=$("af_"+id);if(e)e.value=v||""};
+  if($("af_dv")){
+    fill($("af_dv"),Object.keys(DIV),"বিভাগ *");fill($("af_z"),[],"জেলা *");fill($("af_a"),[],"উপজেলা *");
+    $("af_dv").onchange=function(){fill($("af_z"),DIV[$("af_dv").value]||[],"জেলা *");fill($("af_a"),[],"উপজেলা *")};
+    $("af_z").onchange=function(){fill($("af_a"),UPA[$("af_z").value]||[],"উপজেলা *")}
+  }
+  if(c==="hosp")fill($("af_t"),HT);
+  if(c==="doc"){$("af_h").innerHTML='<option value="">হাসপাতাল বেছে নিন *</option>'+AD.hosp.slice().sort(function(a,b){return String(a.n).localeCompare(String(b.n))}).map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.n)+" — "+esc(x.a||"")+"</option>"}).join("")}
+  if(it){
+    ["n","d","e","p","ad","f","s","sc","v","h","t"].forEach(function(k){set(k,it[k])});
+    if(c==="hosp")$("af_e24").checked=!!it.e24;
+    if($("af_dv")){
+      var dv="";Object.keys(DIV).forEach(function(k){if(DIV[k].indexOf(it.z)>-1)dv=k});
+      $("af_dv").value=dv;fill($("af_z"),DIV[dv]||[],"জেলা *");$("af_z").value=it.z||"";
+      fill($("af_a"),UPA[it.z]||[],"উপজেলা *");$("af_a").value=it.a||""
+    }
+  }
+}
+function adSave(){
+  var c=AD.c,f={},g=function(i){var e=$("af_"+i);return e?e.value.trim():""};
+  var S=function(k,v){f[k]={stringValue:v}};
+  if(c==="amb"){
+    if(!g("n")||!g("p")||!g("z")||!g("a")){alert("নাম, জেলা, উপজেলা ও ফোন নম্বর দিন।");return}
+    S("n",g("n"));S("d",g("d"));S("z",g("z"));S("a",g("a"));S("p",g("p"));S("e",g("e"))
+  }
+  if(c==="hosp"){
+    if(!g("n")||!g("p")||!g("z")||!g("a")){alert("নাম, জেলা, উপজেলা ও ফোন নম্বর দিন।");return}
+    S("n",g("n"));S("t",g("t"));S("z",g("z"));S("a",g("a"));S("ad",g("ad"));S("p",g("p"));S("f",g("f"));S("u",new Date().toISOString().slice(0,10));
+    f.e24={booleanValue:$("af_e24").checked}
+  }
+  if(c==="doc"){
+    if(!g("h")||!g("n")||!g("s")){alert("হাসপাতাল, ডাক্তারের নাম ও বিশেষজ্ঞতা দিন।");return}
+    S("h",g("h"));S("n",g("n"));S("s",g("s"));S("d",g("d"));S("sc",g("sc"));S("v",g("v"));S("p",g("p"))
+  }
+  f.approved={booleanValue:true};
+  var it=AD.edit,url,method;
+  if(it){url=BASE+"/"+COLN[c]+"/"+it.id+"?"+Object.keys(f).map(function(k){return"updateMask.fieldPaths="+k}).join("&")+"&key="+FB.key;method="PATCH"}
+  else{url=BASE+"/"+COLN[c]+"?key="+FB.key;method="POST"}
+  $("afs").disabled=true;
+  fetch(url,{method:method,headers:adH(),body:JSON.stringify({fields:f})}).then(adOk).then(function(){AD.form=false;AD.edit=null;adLoad();sync()}).catch(function(){$("afs").disabled=false;alert("সংরক্ষণ হয়নি। বের হয়ে আবার ঢুকে চেষ্টা করুন।")})
+}
 $("adg").onclick=function(){
   var em=$("ade").value.trim(),pw=$("adp").value;
   if(!em||!pw){$("ader").textContent="ইমেইল ও পাসওয়ার্ড দিন।";return}
   $("ader").textContent="অপেক্ষা করুন...";
   fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw,returnSecureToken:true})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})}).then(function(j){
-    AD.tok=j.idToken;$("adp").value="";$("ader").textContent="";$("adl").hidden=true;$("adv").hidden=false;adLoad()
+    AD.tok=j.idToken;$("adp").value="";$("ader").textContent="";$("adl").hidden=true;$("adv").hidden=false;AD.c="donor";AD.form=false;adLoad()
   }).catch(function(){$("ader").textContent="ইমেইল বা পাসওয়ার্ড ভুল, অথবা ইন্টারনেট নেই।"})
 };
 $("adlist").onclick=function(e){
   var b=e.target.closest("button[data-a]");if(!b)return;
-  var id=b.getAttribute("data-i"),a=b.getAttribute("data-a");
-  if(a==="del"&&!confirm("এই নামটা মুছে ফেলবেন? ফেরত আনা যাবে না।"))return;
+  var id=b.getAttribute("data-i"),a=b.getAttribute("data-a"),c=AD.c;
+  if(a==="edit"){AD.edit=AD[c].filter(function(x){return x.id===id})[0]||null;AD.form=true;adBuild(AD.edit);adDraw();return}
+  if(a==="del"&&!confirm(c==="hosp"?"এই হাসপাতাল আর এর সব ডাক্তারের তথ্য মুছে যাবে। ফেরত আনা যাবে না।":"এটা মুছে ফেলবেন? ফেরত আনা যাবে না।"))return;
   b.disabled=true;
-  (a==="ok"?adApprove(id):adDelete(id)).then(function(){adLoad();sync()}).catch(function(){b.disabled=false;alert("কাজটা হয়নি। বের হয়ে আবার ঢুকে চেষ্টা করুন।")})
+  var p=a==="ok"?adApprove(id):c==="hosp"?adDelHosp(id):adDel(COLN[c],id);
+  p.then(function(){adLoad();sync()}).catch(function(){b.disabled=false;alert("কাজটা হয়নি। বের হয়ে আবার ঢুকে চেষ্টা করুন।")})
 };
+$("adnew").onclick=function(){AD.edit=null;AD.form=true;adBuild(null);adDraw()};
+$("adform").onclick=function(e){
+  if(e.target.id==="afc"){AD.form=false;AD.edit=null;adDraw()}
+  else if(e.target.id==="afs")adSave()
+};
+Array.prototype.forEach.call(document.querySelectorAll("#adsec .atab"),function(b){b.onclick=function(){AD.c=b.getAttribute("data-c");AD.form=false;AD.edit=null;adDraw()}});
 $("adt1").onclick=function(){AD.tab="p";adDraw()};
 $("adt2").onclick=function(){AD.tab="a";adDraw()};
 $("ado").onclick=function(){adOut("")};
