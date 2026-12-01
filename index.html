@@ -139,6 +139,11 @@ input[type=checkbox]{width:18px;height:18px;padding:0}
 .aderr{color:var(--red);font-size:13px;margin:0;min-height:1em}
 .adout{margin-top:14px;width:100%;font:inherit;background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:9px;cursor:pointer}
 option{background:var(--card);color:var(--ink)}
+.foot{position:relative}
+.foot .soc{position:absolute;right:8px;bottom:calc(2px + env(safe-area-inset-bottom,0px));display:flex;gap:0}
+.foot .soc a{display:block;padding:6px 4px;line-height:0;color:inherit}
+.soc svg,.soc img{width:12px;height:12px;display:block;border-radius:50%}
+.soc .xi{box-shadow:0 0 0 1px var(--line)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-offset:0;border-color:#c9bfbd}
 </style>
@@ -177,10 +182,10 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
   <p class="note" id="fn">এটি একটি প্রোটোটাইপ। তালিকার নাম ও নম্বরগুলো নমুনা (কাল্পনিক)। আপনার নিবন্ধন শুধু এই ডিভাইসে সংরক্ষিত হয়। রক্তদানের তারিখ দিলে ১২০ দিন (৪ মাস) পর্যন্ত দাতাকে “এখন পারবেন না” দেখানো হয়। বাস্তব ব্যবহারে যাচাইকৃত তথ্য ও কেন্দ্রীয় ডাটাবেস দরকার।</p>
   </div>
 <div id="hdp" hidden></div>
-<div class="foot"><a href="#" id="pp">Privacy Policy</a><div class="by" id="by">Developed by : Towhid M. <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="foot"><a href="#" id="pp">Privacy Policy</a><div class="by" id="by">Developed by : Towhid M. <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="soc"><a id="s_wa" href="#" aria-label="WhatsApp এ যোগাযোগ করুন"><img alt="" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAAwADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDp9w9aNw9ah3V3vgvwfptzok3i/wAXXDWug25KqinD3Tj+Fe+M8cck+mCa+DpU5VJcsf8AhvNn8f5blVbMK3saNtrtt2UUt230S/rU4uOOSZ9kUbyN6IpJ/SiSOSFts0bxt6OpB/WvQ7n4w3dgPsfg7QtN0axThAYg8hHq2MDP5/U1nt4iufiVrFpYeLNc07SYrWOR0vDEFBJ2/KcsB24/GtXTp7Qnd+ll97f6HqVcny9/ucLiXUrOyS5OWDd/5pSVvVpHFHgZPek3D1r3Hxn4T8O3ng7w3Dc+MtPsks7Jlt5nRcXg2r8y/MPQev3q8I30sTh5UJcsmYZ9w9VyesqVRpppNNNdk3om7WbtrvutCGMvLKsagbmIUfU16h8XrlNLv9B8GQFo9P02zjdlX+J2yC31wD/30a8nSQxyLIh+ZTuH1Feo/GKEauNB8c2Xz2WpWSRsw6JKuTtPvgkf8BNTRf7ipbfT7r/52PVyqLWVY32fxfu7/wCC7v8AK/Lc6T40WHhuy8DaC+l28cL79tqYIxteHYCcsP8AgBHc8+9eIGQmvQvB3jrRbjwx/wAIP48hefRyc212mS9oe3TnAycEdMkYIrsLb4a/Cy38F3d3d+KY7pCTLHqEdyitEuOFCgkMfUEZJ9K66tL67P2tJpaara1v60Z7uZZV/rNX+v4CUIrlXNFvlcXFWs11T6SWltHaxxvh9dS+KN7pvhW9vbeyTSrF/sskcG4sF2Da3zdcAc+1cDIzxytGwwVJB/CvS/g/Cmj/APCQeObvclhptm8UbuMeZI2Dge+Ao+rCvLHkMkjSMfmY5P1NcdZfu4Tl8Tv9ysl+p89m2HTwOGxNbWtPmu29XGPLGH5NLukVw2WAQEseAAOpr6F8U+FvDa+BPDXh/XvGdloltpkG6aD5XmmlZRuIXPHJbsetfOAkIOQxBHegyFnLM2WJySeprPD4iNJSTje//D9Pka5RmdLAUq0KlFVPaJLVtJJO/Szd2l1Wx6/J8HoNZH2zwL4w0nVbRuVS4l8uVPZsA/qB9KWH4PW+isL7x54t0nS7NDlo7eTzJZB6LkDn6AmvHxIQ24Ng+o60GQs25nJPqeTV+3ob+y19Xb7t/wAToWY5Xf2n1L3u3PLlv/hte3lzHo/jnx9YanpVv4T8J2bWHhy0OVU8PcsP4374zzg8k8nsBwBkANVt/wDtUbh61hVrSqy5pHkZhjK2PrOtWeuyS0SS2SXRLoj/2Q=="></a><a id="s_fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path d="M13.2 20v-6.3h2.1l.4-2.6h-2.5V9.5c0-.75.3-1.25 1.3-1.25h1.3V5.9c-.23-.03-1-.1-1.9-.1-1.9 0-3.2 1.15-3.2 3.3v1.9H8.6v2.6h2.1V20z" fill="#fff"/></svg></a><a id="s_x" href="#" aria-label="X (Twitter)"><img class="xi" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFUklEQVR42u2ZS2hTWxSG/6T19GETaYo0iC1VEaE40AaKqB3oQGwHWggqogNB6aD1gU7UYUGkKh34RCyCaAVRLKgTcaIIghUtOqngA9L6Kr4TEyTm9Hx3dA4nXq3JaUuvl+zh2Xuv/f9r/3uvtdfxAegvbn795a1AoECgQKBAYGpbcT6DAY0VNvx+b/6w7fp8Pvl8vrzm+nINZJZl/RGgDSJf8O45o6OjKioqmrgdsBd4/fq12tvbNW3aNFmWpXQ6Lb/fL5/PJ8uyFIlEdODAgbwA2E4ZGRnRzp07lU6ndfz4cdXW1ubuDHJopmkCsGfPHiQhiWAwSGlpKRUVFc63y5cvZ40fq1mWxejoKKlUimXLliGJU6dO5TzfbjkRsBezLIvly5djGAZ9fX0kk0m+ffvGkydPqKyspLq6mrdv3zrjx7Jng4xGo0ji4MGDAGPO80zAbXhwcJDy8nLmzZtHPB53+s+dO4ckotGo40XLsn5pK5PJALB3714ksWXLlrw9nzcB98InTpxAEps3bwYgnU4DsGHDBiRx9uzZ3wL62UZzczOmaTo7PKkE7K23LItVq1YhiStXrjg7NDIywqxZs5gxYwYvX778lyRs8NeuXUMS9fX1fPr0yZN0PBFwLxSLxaisrKSqqoo3b9443u7r60MSK1asyCJs9w8MDBAMBqmurubZs2eepeOZgHvB3t5eJLF27VoAfvz4AcDWrVuRRHd3d5bEYrEYNTU1GIbBvXv3xg3eMwH3whs3bkQSZ86ccWTy5csX5s6dS1lZGQMDAwAkEgmWLFmCJC5cuJAlqSkhYB+69+/fEw6HCQaDvHjxwjmIt2/fRhINDQ3E43HWrVuHJLq6uiYM/LgIuHfBPpQrV67ENE1HSrt370YSCxcuRBJtbW0TCn7cBNwk2trakMThw4ed8/D9+3cWLVqEJFpaWjBNc8z4MCUE7Kgbj8eZP38+hmHw+PFjp7+/v5/i4mIaGxtJpVL/PQLuXbhz5w6SiEQiZDIZR0qdnZ1IoqOjY0Jungkn4AZlpwf79u1zpGSaJkuXLkUSt27dmlASE0rAvpVCoRCSuHv3riOzwcFBpk+fTl1dHZ8/f/acOkwKAXfEbW1tddLrBQsWkEwmf5tDTWkc+FWCZl+b+/fvp7u7G0m0t7c7UrIsi9WrVyOJS5cuTW0k/hn8kSNHkERra6vT19TUhCRu3rzpBL+hoSGqqqqYOXNmTm+HSSVgg7cTuIaGBr5+/ero++nTp1RUVFBbW8uHDx8cb58/fz6LbCaT8XweNF7w9+/fp6ysjJqaGoaGhhxP22BPnjyZpXv7al2/fj2S6OnpGdd5GFc2GovFCIfDlJaW0t/fn9XnTqGbm5uRRG9vrzPm48ePhMNhAoEAz58/9/wm8PQesCyLRCJBJBJBElevXv3lgbTHvnr1ilAoRCgUYnh42AF6/fp1JNHU1OQ5zfD0IjNNk5aWFiRx9OjRMSVgk7p48SKSWLNmTdYbYdu2bUji0KFDnqTk6U28fft2JLFjx46cFrX7N23ahCROnz7t9CWTSerr6ykpKeHRo0eTU1ZxG7Xv92g06hzWP227++0we/ZsAoEADx8+JJFIkEgkuHHjBiUlJTQ2Njr2cpVSXoWtnp4eJLF48WJSqVReC9k2bN1Lory8HMMwCAQCzreOjo68YsMfa6N297t377Rr1y75/X51dXVpzpw5OdVL3c0uO3Z2durBgwfy+/0CZFmWDMNQUVGRMpmMjh07prq6upzKi56Lu14KubnOy8cxORMYbxn8Z4C/BZSn7bwIFP7QFAgUCBQIFAj87wj8AwkTFTewWy7HAAAAAElFTkSuQmCC"></a></div></div>
 <div class="modal" id="ppm" hidden role="dialog" aria-modal="true" aria-labelledby="ppt"><div class="mbox"><button type="button" class="mx" id="ppx" aria-label="বন্ধ করুন">×</button>
 <h2 id="ppt">প্রাইভেসি পলিসি — Life Plus</h2>
-<p>সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬</p>
+<p>সর্বশেষ হালনাগাদ: ১ ডিসেম্বর ২০২৬</p>
 <h3>১. আমরা কী তথ্য সংগ্রহ করি</h3>
 <ul><li>আপনি রক্তদাতা হিসেবে নাম লেখালে: নাম, রক্তের গ্রুপ, বিভাগ-জেলা-উপজেলা, ফোন নম্বর এবং (ঐচ্ছিক) সর্বশেষ রক্তদানের তারিখ।</li>
 <li>শুধু অ্যাপ দেখলে বা খুঁজলে আমরা আপনার নাম, ফোন নম্বর, অবস্থান (লোকেশন), কন্ট্যাক্ট বা অন্য কোনো ব্যক্তিগত তথ্য সংগ্রহ করি না।</li></ul>
@@ -197,12 +202,21 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 <ul><li>নাম লেখানোর মাধ্যমে আপনি সম্মতি দিচ্ছেন যে আপনার নাম, রক্তের গ্রুপ, এলাকা ও ফোন নম্বর রক্তের প্রয়োজনে আগ্রহী মানুষ দেখতে পারবে।</li>
 <li>শুধু নিজের সঠিক তথ্য দিন। অন্যের ফোন নম্বর তার অনুমতি ছাড়া দেবেন না।</li>
 <li>১৮ বছরের কম বয়সীদের রক্তদাতা হিসেবে নাম লেখার জন্য এই অ্যাপ নয়।</li></ul>
-<h3>৫. তথ্য মুছে ফেলা</h3>
+<h3>৫. অ্যাম্বুলেন্স, হাসপাতাল ও ডাক্তারের তথ্য</h3>
+<ul><li>এই তথ্য (নাম, ঠিকানা, ফোন নম্বর, সময়সূচি, ভিজিট, সুবিধা) শুধু অ্যাপের ডেভেলপার যোগ ও হালনাগাদ করেন। সাধারণ ব্যবহারকারী এগুলো যোগ করতে পারে না।</li>
+<li>এসব প্রতিষ্ঠান বা ডাক্তারের প্রকাশ্য সেবার তথ্য। কোনো রোগীর ব্যক্তিগত বা চিকিৎসা-সংক্রান্ত তথ্য এখানে রাখা হয় না।</li>
+<li>তথ্য সঠিক রাখার চেষ্টা করা হয়, তবে সময়সূচি, ভিজিট ও নম্বর বদলাতে পারে। তাই যাওয়ার আগে কল করে নিশ্চিত হয়ে নিন।</li>
+<li>এই অ্যাপ নিজে কোনো চিকিৎসা বা অ্যাম্বুলেন্স সেবা দেয় না। তালিকায় থাকা মানেই অ্যাপের পক্ষ থেকে কোনো প্রতিষ্ঠান বা ডাক্তারের সুপারিশ বা মান নিশ্চিতকরণ নয়।</li>
+<li>“কল” চাপলে আপনার ফোনের কল অ্যাপ এবং “ম্যাপে দেখুন” চাপলে Google Maps খুলবে। তখন সেই অ্যাপের নিজস্ব নীতি প্রযোজ্য।</li>
+<li>আপনার প্রতিষ্ঠান বা নিজের তথ্য ভুল থাকলে, বদলাতে বা তালিকা থেকে সরাতে চাইলে ডেভেলপারকে জানান।</li></ul>
+<h3>৬. তালিকায় তথ্য যোগ করতে চাইলে</h3>
+<p>অ্যাম্বুলেন্স, হাসপাতাল বা ডাক্তারের তথ্য যোগ করতে চাইলে অ্যাপ ডেভেলপার Towhid M. এর সাথে যোগাযোগ করুন। অ্যাপের একদম নিচের WhatsApp আইকনে চাপলে সরাসরি কথা বলা যাবে। যাচাই করে তথ্য যোগ করা হয়।</p>
+<h3>৭. তথ্য মুছে ফেলা</h3>
 <p id="ppc"></p>
-<h3>৬. সতর্কতা</h3>
+<h3>৮. সতর্কতা</h3>
 <ul><li>এই অ্যাপ চিকিৎসা পরামর্শ দেয় না। জরুরি অবস্থায় আগে ৯৯৯ এ কল করুন।</li>
 <li>তালিকার তথ্য যাচাই করার চেষ্টা করা হয়, তবে কল করার আগে নিজেও নিশ্চিত হয়ে নিন।</li></ul>
-<h3>৭. পরিবর্তন</h3>
+<h3>৯. পরিবর্তন</h3>
 <p>এই নীতি বদলালে অ্যাপের নতুন সংস্করণে হালনাগাদ করা হবে।</p>
 </div></div>
 
@@ -261,7 +275,8 @@ var EMPTY={donor:"এই এলাকায় কোনো রক্তদা�
 var FB={project:"life-plus-com",key:"AIzaSyCHAJN8r0v0fNl4KyRPypbKmetVHgl4ZxI"};
 var CLOUD=FB.project.indexOf("YOUR_")!==0&&FB.key.indexOf("YOUR_")!==0;
 var cd={donors:[],amb:[],doc:[],hosp:[]},cstate="";
-var HT=["সরকারি","বেসরকারি","ক্লিনিক","ডায়াগনস্টিক","চেম্বার"],htype=null;
+var HT=["হাসপাতাল","চেম্বার"],htype=null;
+function tn(t){return t==="চেম্বার"?"চেম্বার":"হাসপাতাল"}
 var BASE="https://firestore.googleapis.com/v1/projects/"+FB.project+"/databases/(default)/documents";
 function fv(f){var o={};for(var k in f){var v=f[k];o[k]=v.stringValue!==undefined?v.stringValue:v.booleanValue!==undefined?v.booleanValue:v.integerValue!==undefined?Number(v.integerValue):""}return o}
 function loadCol(col,key){
@@ -312,8 +327,8 @@ function chips(){
 function fillSp(){
   var el=$("sp"),v=el.value,set={};
   cd.doc.forEach(function(d){if(d.s)set[d.s]=1});
-  var arr=Object.keys(set).sort(),k=arr.join("|");
-  if(el.getAttribute("data-k")!==k){fill(el,arr,"সব বিশেষজ্ঞতা");el.setAttribute("data-k",k);el.value=arr.indexOf(v)>-1?v:""}
+  var ex=Object.keys(set).filter(function(x){return SPL.indexOf(x)<0}).sort(),arr=SPL.concat(ex),k=arr.join("|");
+  if(el.getAttribute("data-k")!==k){fill(el,arr,"বিশেষজ্ঞতা");el.setAttribute("data-k",k);el.value=arr.indexOf(v)>-1?v:""}
 }
 function render(){
   if(CLOUD)$("fn").textContent=NOTES[tab];
@@ -325,12 +340,12 @@ function render(){
   var all=CLOUD?cd.donors:donors.concat(load());
   if(tab==="donor")rows=all.filter(function(x){return(!grp||x.g===grp)&&inZ(x)});
   else if(tab==="amb")rows=(CLOUD?cd.amb:ambs).filter(inZ);
-  else{var sp=$("sp").value;rows=(CLOUD?cd.hosp:[]).filter(function(x){return inZ(x)&&(!htype||x.t===htype)&&(!sp||cd.doc.some(function(d){return d.h===x.id&&d.s===sp}))})}
+  else{var sp=$("sp").value;rows=(CLOUD?cd.hosp:[]).filter(function(x){return inZ(x)&&(!htype||tn(x.t)===htype)&&(!sp||cd.doc.some(function(d){return d.h===x.id&&d.s===sp}))})}
   rows.forEach(function(x,i){
     if(tab==="donor")h+='<div class="item"><div class="badge">'+esc(x.g)+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.a)+(x.z?', '+esc(x.z):'')+' · <span class="'+(st(x)?'ok':'')+'">'+(st(x)?'এখন দিতে পারবেন':'এখন পারবেন না')+'</span>'+(x.l?'<br>শেষ রক্তদান: '+esc(x.l):'')+'</small></div><button class="call rv" data-i="'+i+'">নম্বর দেখুন</button></div>';
     else if(tab==="amb")h+='<div class="item"><div class="badge">🚑</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+(x.e?'<br>'+esc(x.e):'')+'</small></div><a class="call" href="'+tel(x.p||"")+'">কল</a></div>';
     else{var nd=cd.doc.filter(function(d){return d.h===x.id}).length;
-      h+='<div class="item hosp" data-h="'+esc(x.id)+'" role="button" tabindex="0"><div class="badge">🏥</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.t||"")+' · '+esc(x.a||"")+(x.z?', '+esc(x.z):'')+'<br>'+(x.e24?'<span class="ok">২৪ ঘণ্টা ইমার্জেন্সি</span> · ':'')+(nd?bn(nd)+' জন ডাক্তার':'ডাক্তারের তথ্য নেই')+'</small></div>'+(x.p?'<a class="call" href="'+tel(x.p)+'">কল</a>':'')+'</div>'}
+      h+='<div class="item hosp" data-h="'+esc(x.id)+'" role="button" tabindex="0"><div class="badge">🏥</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(tn(x.t))+' · '+esc(x.a||"")+(x.z?', '+esc(x.z):'')+'<br>'+(x.e24?'<span class="ok">২৪ ঘণ্টা ইমার্জেন্সি</span> · ':'')+(nd?bn(nd)+' জন ডাক্তার':'ডাক্তারের তথ্য নেই')+'</small></div>'+(x.p?'<a class="call" href="'+tel(x.p)+'">কল</a>':'')+'</div>'}
   });
   cur=rows;$("list").innerHTML=h||'<div class="empty">'+emptyMsg()+'</div>';
   $("reg").style.display=tab==="donor"?"":"none";
@@ -342,10 +357,10 @@ document.querySelectorAll(".tab").forEach(function(b){
     chips();render()
   }
 });
-fill($("dv"),Object.keys(DIV),"সব বিভাগ");fill($("dt"),[],"সব জেলা");fill($("ut"),[],"সব উপজেলা");
+fill($("dv"),Object.keys(DIV),"বিভাগ");fill($("dt"),[],"জেলা");fill($("ut"),[],"উপজেলা");
 fill($("rdv"),Object.keys(DIV));fill($("rd"),DIV[$("rdv").value]);fill($("ru"),UPA[$("rd").value]||[],"উপজেলা বেছে নিন");
-$("dv").onchange=function(){fill($("dt"),DIV[$("dv").value]||[],"সব জেলা");fill($("ut"),[],"সব উপজেলা");render()};
-$("dt").onchange=function(){fill($("ut"),UPA[$("dt").value]||[],"সব উপজেলা");render()};
+$("dv").onchange=function(){fill($("dt"),DIV[$("dv").value]||[],"জেলা");fill($("ut"),[],"উপজেলা");render()};
+$("dt").onchange=function(){fill($("ut"),UPA[$("dt").value]||[],"উপজেলা");render()};
 $("ut").onchange=render;
 $("sp").onchange=render;
 $("list").onclick=function(e){var hc=e.target.closest(".hosp");if(hc&&!e.target.closest("a")){openHosp(hc.getAttribute("data-h"));return}var b=e.target.closest(".rv");if(!b)return;var x=cur[b.dataset.i];if(!x)return;if(!confirm("রক্তের জরুরি প্রয়োজনে কল করছেন তো? দাতাকে অযথা বিরক্ত করবেন না।"))return;b.outerHTML='<a class="call" href="'+tel(x.p)+'">'+esc(x.p)+'</a>'};
@@ -369,7 +384,7 @@ function drawHosp(){
   var sps=[];ds.forEach(function(d){if(d.s&&sps.indexOf(d.s)<0)sps.push(d.s)});
   var shown=dsp?ds.filter(function(d){return d.s===dsp}):ds;
   var h='<div class="hdw"><button type="button" class="hdb" id="hdback" aria-label="পেছনে যান">←</button><div class="hdt">'+esc(x.n)+'</div></div><div class="hdc">';
-  h+='<div><span class="tag">'+esc(x.t||"")+'</span>'+(x.e24?'<span class="tag okt">২৪ ঘণ্টা ইমার্জেন্সি</span>':'')+'</div>';
+  h+='<div><span class="tag">'+esc(tn(x.t))+'</span>'+(x.e24?'<span class="tag okt">২৪ ঘণ্টা ইমার্জেন্সি</span>':'')+'</div>';
   h+='<p class="hl">'+esc((x.ad?x.ad+", ":"")+(x.a||"")+(x.z?", "+x.z:""))+'</p>';
   if(x.f)h+='<p class="hl">সুবিধা: '+esc(x.f)+'</p>';
   h+='<div class="hbtn">'+(x.p?'<a class="call" href="'+tel(x.p)+'">কল করুন</a>':'')+'<a class="call mapb" target="_blank" rel="noopener" href="'+mapUrl(x)+'">ম্যাপে দেখুন</a></div>';
@@ -415,7 +430,7 @@ tick()
 })();
 var COLN={donor:"donors",amb:"ambulances",hosp:"hospitals",doc:"doctors"};
 var NAMEBN={amb:"অ্যাম্বুলেন্স",hosp:"হাসপাতাল",doc:"ডাক্তার"};
-var SPL=["মেডিসিন","শিশু","গাইনি ও প্রসূতি","হৃদরোগ","সার্জারি","অর্থোপেডিক","চক্ষু","নাক-কান-গলা (ENT)","চর্ম ও যৌন","স্নায়ুরোগ (নিউরো)","মনোরোগ","কিডনি","ডায়াবেটিস ও হরমোন","গ্যাস্ট্রোএন্টারোলজি","ইউরোলজি","ক্যান্সার","দন্ত","জরুরি চিকিৎসা","জেনারেল ফিজিশিয়ান","রেডিওলজি","প্যাথলজি"];
+var SPL=["মেডিসিন","জেনারেল ফিজিশিয়ান","শিশু","গাইনি ও প্রসূতি","সার্জারি","অর্থোপেডিক (হাড়-জোড়া)","হৃদরোগ","বক্ষব্যাধি (ফুসফুস)","স্নায়ুরোগ (নিউরো)","নিউরোসার্জারি","চক্ষু","নাক-কান-গলা (ENT)","চর্ম ও যৌন","মনোরোগ","কিডনি","ইউরোলজি","গ্যাস্ট্রোএন্টারোলজি (পেট-লিভার)","ডায়াবেটিস ও হরমোন","ক্যান্সার","রক্তরোগ (হেমাটোলজি)","বাতজ্বর ও রিউমাটোলজি","দন্ত","ফিজিওথেরাপি","প্লাস্টিক সার্জারি","শিশু সার্জারি","অ্যানেসথেসিয়া","জরুরি চিকিৎসা","রেডিওলজি","প্যাথলজি","পুষ্টি ও ডায়েট"];
 var AD={tok:"",c:"donor",tab:"p",dp:[],da:[],amb:[],hosp:[],doc:[],edit:null,form:false};
 function adH(){return{"Content-Type":"application/json","Authorization":"Bearer "+AD.tok}}
 function adOut(m){AD.tok="";AD.dp=[];AD.da=[];AD.amb=[];AD.hosp=[];AD.doc=[];AD.form=false;AD.edit=null;$("adv").hidden=true;$("adl").hidden=false;$("ader").textContent=m||""}
@@ -444,7 +459,7 @@ function adRow(x,pend){
 }
 function adRow2(c,x){
   var b=c==="amb"?"🚑":c==="hosp"?"🏥":"🩺";
-  var sub=c==="amb"?[x.d,(x.a||"")+(x.z?", "+x.z:""),x.p]:c==="hosp"?[x.t,(x.a||"")+(x.z?", "+x.z:""),x.p]:[x.s,adHn(x.h),x.sc];
+  var sub=c==="amb"?[x.d,(x.a||"")+(x.z?", "+x.z:""),x.p]:c==="hosp"?[tn(x.t),(x.a||"")+(x.z?", "+x.z:""),x.p]:[x.s,adHn(x.h),x.sc];
   return '<div class="item"><div class="badge">'+b+'</div><div class="info"><b>'+esc(x.n||"")+'</b><small>'+sub.filter(Boolean).map(esc).join(" · ")+'</small></div><div class="adb"><button type="button" class="call" data-a="edit" data-i="'+x.id+'">সম্পাদনা</button><button type="button" class="call adel" data-a="del" data-i="'+x.id+'">মুছুন</button></div></div>'
 }
 function adDraw(){
@@ -474,8 +489,8 @@ function adBuild(it){
   var I=function(id,ph,t){return'<input id="af_'+id+'" type="'+(t||"text")+'" placeholder="'+ph+'" autocomplete="off">'};
   var L='<select id="af_dv"></select><select id="af_z"></select><select id="af_a"></select>';
   if(c==="amb")h+=I("n","নাম বা সংস্থা *")+I("d","বিবরণ (যেমন ২৪ ঘণ্টা, এসি, আইসিইউ)")+L+I("p","ফোন নম্বর *","tel")+I("e","ভাড়া বা বাড়তি তথ্য (ঐচ্ছিক)");
-  if(c==="hosp")h+=I("n","হাসপাতাল বা ক্লিনিকের নাম *")+'<select id="af_t"></select>'+L+I("ad","ঠিকানা (ঐচ্ছিক)")+I("p","ইমার্জেন্সি বা যোগাযোগ নম্বর *","tel")+'<label class="cbr"><input type="checkbox" id="af_e24"> ২৪ ঘণ্টা ইমার্জেন্সি আছে</label>'+I("f","সুবিধা (যেমন ICU, ব্লাড ব্যাংক, অ্যাম্বুলেন্স)");
-  if(c==="doc")h+='<select id="af_h"></select>'+I("n","ডাক্তারের নাম *")+'<input id="af_s" list="spl" placeholder="বিশেষজ্ঞতা * (যেমন মেডিসিন)" autocomplete="off"><datalist id="spl">'+SPL.map(function(x){return'<option value="'+x+'">'}).join("")+'</datalist>'+I("d","ডিগ্রি (যেমন MBBS, FCPS)")+I("sc","কোন দিন কখন বসেন")+I("v","ভিজিট (ঐচ্ছিক)")+I("p","ফোন বা সিরিয়ালের নম্বর (ঐচ্ছিক)","tel");
+  if(c==="hosp")h+=I("n","হাসপাতাল বা চেম্বারের নাম *")+'<select id="af_t"></select>'+L+I("ad","ঠিকানা (ঐচ্ছিক)")+I("p","ইমার্জেন্সি বা যোগাযোগ নম্বর *","tel")+'<label class="cbr"><input type="checkbox" id="af_e24"> ২৪ ঘণ্টা ইমার্জেন্সি আছে</label>'+I("f","সুবিধা (যেমন ICU, ব্লাড ব্যাংক, অ্যাম্বুলেন্স)");
+  if(c==="doc")h+='<select id="af_h"></select>'+I("n","ডাক্তারের নাম *")+'<select id="af_s"></select><input id="af_so" placeholder="বিশেষজ্ঞতা লিখুন *" autocomplete="off" hidden>'+I("d","ডিগ্রি (যেমন MBBS, FCPS)")+I("sc","কোন দিন কখন বসেন")+I("v","ভিজিট (ঐচ্ছিক)")+I("p","ফোন বা সিরিয়ালের নম্বর (ঐচ্ছিক)","tel");
   h+='<button type="button" class="save" id="afs">সংরক্ষণ করুন</button><button type="button" class="adout" id="afc" style="margin-top:0">বাতিল</button>';
   $("adform").innerHTML=h;
   var set=function(id,v){var e=$("af_"+id);if(e)e.value=v||""};
@@ -485,10 +500,12 @@ function adBuild(it){
     $("af_z").onchange=function(){fill($("af_a"),UPA[$("af_z").value]||[],"উপজেলা *")}
   }
   if(c==="hosp")fill($("af_t"),HT);
+  if(c==="doc"){fill($("af_s"),SPL.concat(["অন্যান্য (নিজে লিখুন)"]),"বিশেষজ্ঞতা *");$("af_s").onchange=function(){var o=this.value==="অন্যান্য (নিজে লিখুন)";$("af_so").hidden=!o;if(o)$("af_so").focus()}}
   if(c==="doc"){$("af_h").innerHTML='<option value="">হাসপাতাল বেছে নিন *</option>'+AD.hosp.slice().sort(function(a,b){return String(a.n).localeCompare(String(b.n))}).map(function(x){return'<option value="'+esc(x.id)+'">'+esc(x.n)+" — "+esc(x.a||"")+"</option>"}).join("")}
   if(it){
     ["n","d","e","p","ad","f","s","sc","v","h","t"].forEach(function(k){set(k,it[k])});
-    if(c==="hosp")$("af_e24").checked=!!it.e24;
+    if(c==="doc"){if(it.s&&SPL.indexOf(it.s)<0){$("af_s").value="অন্যান্য (নিজে লিখুন)";$("af_so").hidden=false;$("af_so").value=it.s}else $("af_s").value=it.s||""}
+    if(c==="hosp"){$("af_e24").checked=!!it.e24;$("af_t").value=tn(it.t)}
     if($("af_dv")){
       var dv="";Object.keys(DIV).forEach(function(k){if(DIV[k].indexOf(it.z)>-1)dv=k});
       $("af_dv").value=dv;fill($("af_z"),DIV[dv]||[],"জেলা *");$("af_z").value=it.z||"";
@@ -509,8 +526,9 @@ function adSave(){
     f.e24={booleanValue:$("af_e24").checked}
   }
   if(c==="doc"){
-    if(!g("h")||!g("n")||!g("s")){alert("হাসপাতাল, ডাক্তারের নাম ও বিশেষজ্ঞতা দিন।");return}
-    S("h",g("h"));S("n",g("n"));S("s",g("s"));S("d",g("d"));S("sc",g("sc"));S("v",g("v"));S("p",g("p"))
+    var sv=g("s")==="অন্যান্য (নিজে লিখুন)"?g("so"):g("s");
+    if(!g("h")||!g("n")||!sv){alert("হাসপাতাল, ডাক্তারের নাম ও বিশেষজ্ঞতা দিন।");return}
+    S("h",g("h"));S("n",g("n"));S("s",sv);S("d",g("d"));S("sc",g("sc"));S("v",g("v"));S("p",g("p"))
   }
   f.approved={booleanValue:true};
   var it=AD.edit,url,method;
@@ -549,6 +567,8 @@ $("adx").onclick=function(){$("adm").hidden=true};
 $("adm").onclick=function(e){if(e.target===this)this.hidden=true};
 var bt=0,btt;
 $("by").onclick=function(){bt++;clearTimeout(btt);btt=setTimeout(function(){bt=0},2500);if(bt>=5){bt=0;$("adm").hidden=false}};
+var LINKS={wa:"https://wa.me/8801621944401",fb:"",x:""};
+[["s_wa","wa"],["s_fb","fb"],["s_x","x"]].forEach(function(p){var a=$(p[0]);if(LINKS[p[1]]){a.href=LINKS[p[1]];a.target="_blank";a.rel="noopener"}else{a.onclick=function(e){e.preventDefault()}}});
 chips();render();
 sync();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
