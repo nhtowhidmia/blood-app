@@ -23,7 +23,7 @@ jobs:
           cp index.html manifest.json sw.js icon-192.png icon-512.png www/
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Life Plus" com.blooddonor.app --web-dir www
+          npx cap init "Life Plus" com.nhtowhidmia.lifeplus --web-dir www
           python3 - <<'EOF'
           import json, os
           p = 'capacitor.config.json'
