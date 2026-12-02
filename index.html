@@ -235,6 +235,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 <div id="adadd" hidden><button type="button" class="save" id="adnew" style="width:100%"></button></div>
 <div class="f" id="adform" hidden></div>
 <div id="adlist"></div>
+<button type="button" class="adout" id="adbg"></button>
 <button type="button" class="adout" id="ado">বের হন</button>
 </div>
 </div></div>
@@ -403,10 +404,15 @@ $("hdp").onclick=function(e){
 };
 function closeForm(){$("rform").hidden=true;$("jbtn").setAttribute("aria-expanded","false")}
 function showSent(){$("jbtn").hidden=true;$("jok").hidden=false;closeForm()}
-function markSent(){try{localStorage.setItem("donorSent","1")}catch(e){}showSent()}
+function markSent(){try{localStorage.setItem("donorSent","1")}catch(e){}showSent();adBg()}
 $("jbtn").onclick=function(){var h=$("rform").hidden;$("rform").hidden=!h;this.setAttribute("aria-expanded",h?"true":"false")};
 $("jok").onclick=function(){alert("আপনার তথ্য জমা হয়েছে। যাচাইয়ের পর তালিকায় আসবে।")};
 try{if(localStorage.getItem("donorSent")==="1")showSent()}catch(e){}
+function isSent(){try{return localStorage.getItem("donorSent")==="1"}catch(e){return false}}
+function showPlus(){$("jbtn").hidden=false;$("jok").hidden=true}
+function adBg(){$("adbg").textContent="এই ফোনে নীল ব্যাজ: "+(isSent()?"চালু (বন্ধ করতে চাপুন)":"বন্ধ (চালু করতে চাপুন)")}
+$("adbg").onclick=function(){if(isSent()){try{localStorage.removeItem("donorSent")}catch(e){}showPlus()}else{markSent()}adBg()};
+adBg();
 var CONTACT="";
 $("ppc").textContent="আপনি চাইলে যেকোনো সময় আপনার তথ্য তালিকা থেকে মুছে ফেলার অনুরোধ করতে পারেন। ডেভেলপার Towhid M. এর সাথে যোগাযোগ করুন"+(CONTACT?": "+CONTACT:"।");
 $("pp").onclick=function(e){e.preventDefault();$("ppm").hidden=false};
