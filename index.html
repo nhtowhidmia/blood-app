@@ -96,7 +96,7 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
 .plus:active{transform:scale(.92)}
 .plus svg{width:13px;height:13px;transition:transform .25s ease}
 .plus[aria-expanded=true] svg{transform:rotate(45deg)}
-.vt{display:inline-block;vertical-align:-6px;margin-left:5px;line-height:0}
+.vt{display:inline-block;vertical-align:-2px;margin-left:4px;line-height:0}
 .adb .avf{background:var(--card);color:#1d9bf0;border:1px solid var(--line)}
 .vb{flex:none;display:grid;place-items:center;width:28px;height:28px;cursor:pointer}
 .joinbox .f{margin-top:12px}
@@ -297,7 +297,7 @@ function emptyMsg(){
   if(CLOUD&&cstate==="err")return "তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
   return EMPTY[tab]
 }
-function vbadge(){return'<span class="vt" role="img" aria-label="ভেরিফাইড"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
+function vbadge(){return'<span class="vt" role="img" aria-label="ভেরিফাইড"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
 function sv(x){return{stringValue:x}}
 function submitCloud(n,g,a,z,p,l){
   var f={n:sv(n),g:sv(g),a:sv(a),z:sv(z),p:sv(p),l:sv(l),ok:{integerValue:"1"},approved:{booleanValue:false}};
