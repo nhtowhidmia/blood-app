@@ -96,6 +96,8 @@ button.save{font:inherit;font-weight:700;background:var(--red);color:var(--redin
 .plus:active{transform:scale(.92)}
 .plus svg{width:13px;height:13px;transition:transform .25s ease}
 .plus[aria-expanded=true] svg{transform:rotate(45deg)}
+.vt{display:inline-block;vertical-align:-6px;margin-left:5px;line-height:0}
+.adb .avf{background:var(--card);color:#1d9bf0;border:1px solid var(--line)}
 .vb{flex:none;display:grid;place-items:center;width:28px;height:28px;cursor:pointer}
 .joinbox .f{margin-top:12px}
 body{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
@@ -167,7 +169,7 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
   <div id="list"></div>
 
   <div id="reg" class="joinbox">
-    <div class="join"><span class="jt" aria-label="আপনি কি রক্তদাতা?"><span id="jtt">আপনি কি রক্তদাতা?</span></span><button type="button" class="plus" id="jbtn" aria-label="রক্তদাতা হিসেবে নাম লিখুন" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button><span class="vb" id="jok" hidden role="img" aria-label="নাম জমা হয়েছে"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <div class="join"><span class="jt" aria-label="আপনি কি রক্তদাতা?"><span id="jtt">আপনি কি রক্তদাতা?</span></span><button type="button" class="plus" id="jbtn" aria-label="রক্তদাতা হিসেবে নাম লিখুন" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button><span class="vb" id="jok" hidden role="img" aria-label="নাম জমা হয়েছে"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="10" style="fill:var(--ok)"/><path d="M7.2 12.4l3.2 3.2 6.4-6.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     <div class="f" id="rform" hidden>
       <input id="rn" placeholder="নাম">
       <select id="rg" aria-label="রক্তের গ্রুপ"></select>
@@ -235,7 +237,6 @@ input:focus-visible,select:focus-visible{outline:2px solid var(--line);outline-o
 <div id="adadd" hidden><button type="button" class="save" id="adnew" style="width:100%"></button></div>
 <div class="f" id="adform" hidden></div>
 <div id="adlist"></div>
-<button type="button" class="adout" id="adbg"></button>
 <button type="button" class="adout" id="ado">বের হন</button>
 </div>
 </div></div>
@@ -296,6 +297,7 @@ function emptyMsg(){
   if(CLOUD&&cstate==="err")return "তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
   return EMPTY[tab]
 }
+function vbadge(){return'<span class="vt" role="img" aria-label="ভেরিফাইড"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#1d9bf0" transform="rotate(45 12 12)"/><path d="M7.7 12.4l3 3 5.7-6.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
 function sv(x){return{stringValue:x}}
 function submitCloud(n,g,a,z,p,l){
   var f={n:sv(n),g:sv(g),a:sv(a),z:sv(z),p:sv(p),l:sv(l),ok:{integerValue:"1"},approved:{booleanValue:false}};
@@ -343,7 +345,7 @@ function render(){
   else if(tab==="amb")rows=(CLOUD?cd.amb:ambs).filter(inZ);
   else{var sp=$("sp").value;rows=(CLOUD?cd.hosp:[]).filter(function(x){return inZ(x)&&(!htype||tn(x.t)===htype)&&(!sp||cd.doc.some(function(d){return d.h===x.id&&d.s===sp}))})}
   rows.forEach(function(x,i){
-    if(tab==="donor")h+='<div class="item"><div class="badge">'+esc(x.g)+'</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.a)+(x.z?', '+esc(x.z):'')+' · <span class="'+(st(x)?'ok':'')+'">'+(st(x)?'এখন দিতে পারবেন':'এখন পারবেন না')+'</span>'+(x.l?'<br>শেষ রক্তদান: '+esc(x.l):'')+'</small></div><button class="call rv" data-i="'+i+'">নম্বর দেখুন</button></div>';
+    if(tab==="donor")h+='<div class="item"><div class="badge">'+esc(x.g)+'</div><div class="info"><b>'+esc(x.n)+(x.v===true?vbadge():'')+'</b><small>'+esc(x.a)+(x.z?', '+esc(x.z):'')+' · <span class="'+(st(x)?'ok':'')+'">'+(st(x)?'এখন দিতে পারবেন':'এখন পারবেন না')+'</span>'+(x.l?'<br>শেষ রক্তদান: '+esc(x.l):'')+'</small></div><button class="call rv" data-i="'+i+'">নম্বর দেখুন</button></div>';
     else if(tab==="amb")h+='<div class="item"><div class="badge">🚑</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(x.d)+' · '+esc(x.a)+(x.z?', '+esc(x.z):'')+(x.e?'<br>'+esc(x.e):'')+'</small></div><a class="call" href="'+tel(x.p||"")+'">কল</a></div>';
     else{var nd=cd.doc.filter(function(d){return d.h===x.id}).length;
       h+='<div class="item hosp" data-h="'+esc(x.id)+'" role="button" tabindex="0"><div class="badge">🏥</div><div class="info"><b>'+esc(x.n)+'</b><small>'+esc(tn(x.t))+' · '+esc(x.a||"")+(x.z?', '+esc(x.z):'')+'<br>'+(x.e24?'<span class="ok">২৪ ঘণ্টা ইমার্জেন্সি</span> · ':'')+(nd?bn(nd)+' জন ডাক্তার':'ডাক্তারের তথ্য নেই')+'</small></div>'+(x.p?'<a class="call" href="'+tel(x.p)+'">কল</a>':'')+'</div>'}
@@ -404,15 +406,12 @@ $("hdp").onclick=function(e){
 };
 function closeForm(){$("rform").hidden=true;$("jbtn").setAttribute("aria-expanded","false")}
 function showSent(){$("jbtn").hidden=true;$("jok").hidden=false;closeForm()}
-function markSent(){try{localStorage.setItem("donorSent","1")}catch(e){}showSent();adBg()}
+function markSent(){try{localStorage.setItem("donorSent","1")}catch(e){}showSent()}
 $("jbtn").onclick=function(){var h=$("rform").hidden;$("rform").hidden=!h;this.setAttribute("aria-expanded",h?"true":"false")};
 $("jok").onclick=function(){alert("আপনার তথ্য জমা হয়েছে। যাচাইয়ের পর তালিকায় আসবে।")};
 try{if(localStorage.getItem("donorSent")==="1")showSent()}catch(e){}
 function isSent(){try{return localStorage.getItem("donorSent")==="1"}catch(e){return false}}
 function showPlus(){$("jbtn").hidden=false;$("jok").hidden=true}
-function adBg(){$("adbg").textContent="এই ফোনে নীল ব্যাজ: "+(isSent()?"চালু (বন্ধ করতে চাপুন)":"বন্ধ (চালু করতে চাপুন)")}
-$("adbg").onclick=function(){if(isSent()){try{localStorage.removeItem("donorSent")}catch(e){}showPlus()}else{markSent()}adBg()};
-adBg();
 var CONTACT="";
 $("ppc").textContent="আপনি চাইলে যেকোনো সময় আপনার তথ্য তালিকা থেকে মুছে ফেলার অনুরোধ করতে পারেন। ডেভেলপার Towhid M. এর সাথে যোগাযোগ করুন"+(CONTACT?": "+CONTACT:"।");
 $("pp").onclick=function(e){e.preventDefault();$("ppm").hidden=false};
@@ -461,7 +460,7 @@ function adLoad(){
 }
 function adHn(id){var h=AD.hosp.filter(function(y){return y.id===id})[0];return h?h.n:"(হাসপাতাল মুছে গেছে)"}
 function adRow(x,pend){
-  return '<div class="item"><div class="badge">'+esc(x.g||"")+'</div><div class="info"><b>'+esc(x.n||"")+'</b><small>'+esc(x.a||"")+(x.z?", "+esc(x.z):"")+" · "+esc(x.p||"")+(x.l?" · শেষ: "+esc(x.l):"")+'</small></div><div class="adb">'+(pend?'<button type="button" class="call" data-a="ok" data-i="'+x.id+'">অনুমোদন</button>':"")+'<button type="button" class="call adel" data-a="del" data-i="'+x.id+'">মুছুন</button></div></div>'
+  return '<div class="item"><div class="badge">'+esc(x.g||"")+'</div><div class="info"><b>'+esc(x.n||"")+(x.v===true?vbadge():"")+'</b><small>'+esc(x.a||"")+(x.z?", "+esc(x.z):"")+" · "+esc(x.p||"")+(x.l?" · শেষ: "+esc(x.l):"")+'</small></div><div class="adb">'+(pend?'<button type="button" class="call" data-a="ok" data-i="'+x.id+'">অনুমোদন</button>':'<button type="button" class="call avf" data-a="vf" data-i="'+x.id+'">'+(x.v===true?"ব্যাজ সরান":"ভেরিফাই ব্যাজ দিন")+'</button>')+'<button type="button" class="call adel" data-a="del" data-i="'+x.id+'">মুছুন</button></div></div>'
 }
 function adRow2(c,x){
   var b=c==="amb"?"🚑":c==="hosp"?"🏥":"🩺";
@@ -488,6 +487,7 @@ function adDraw(){
 }
 function adOk(r){if(!r.ok)throw 0}
 function adApprove(id){return fetch(BASE+"/donors/"+id+"?updateMask.fieldPaths=approved&key="+FB.key,{method:"PATCH",headers:adH(),body:JSON.stringify({fields:{approved:{booleanValue:true}}})}).then(adOk)}
+function adVerify(id){var x=AD.da.filter(function(y){return y.id===id})[0];var nv=!(x&&x.v===true);return fetch(BASE+"/donors/"+id+"?updateMask.fieldPaths=v&key="+FB.key,{method:"PATCH",headers:adH(),body:JSON.stringify({fields:{v:{booleanValue:nv}}})}).then(adOk)}
 function adDel(col,id){return fetch(BASE+"/"+col+"/"+id+"?key="+FB.key,{method:"DELETE",headers:adH()}).then(adOk)}
 function adDelHosp(id){return Promise.all(AD.doc.filter(function(d){return d.h===id}).map(function(d){return adDel("doctors",d.id)})).then(function(){return adDel("hospitals",id)})}
 function adBuild(it){
@@ -557,7 +557,7 @@ $("adlist").onclick=function(e){
   if(a==="edit"){AD.edit=AD[c].filter(function(x){return x.id===id})[0]||null;AD.form=true;adBuild(AD.edit);adDraw();return}
   if(a==="del"&&!confirm(c==="hosp"?"এই হাসপাতাল আর এর সব ডাক্তারের তথ্য মুছে যাবে। ফেরত আনা যাবে না।":"এটা মুছে ফেলবেন? ফেরত আনা যাবে না।"))return;
   b.disabled=true;
-  var p=a==="ok"?adApprove(id):c==="hosp"?adDelHosp(id):adDel(COLN[c],id);
+  var p=a==="ok"?adApprove(id):a==="vf"?adVerify(id):c==="hosp"?adDelHosp(id):adDel(COLN[c],id);
   p.then(function(){adLoad();sync()}).catch(function(){b.disabled=false;alert("কাজটা হয়নি। বের হয়ে আবার ঢুকে চেষ্টা করুন।")})
 };
 $("adnew").onclick=function(){AD.edit=null;AD.form=true;adBuild(null);adDraw()};
